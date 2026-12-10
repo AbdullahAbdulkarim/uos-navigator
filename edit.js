@@ -18,7 +18,7 @@ window.Edit = (() => {
     cur = null; App.sel = null; const chk = all().filter(r => r.status === 'check').length;
     sheet(`<div class="top"><div><h2>Edit buildings</h2></div><button class="x" data-e="close" aria-label="Stop editing">×</button></div>
     ${msg ? `<p>${msg}</p>` : `<p>Tap a building on the map, or search for it, to change its code or name.${chk ? ` ${chk} are not confirmed yet and have a dashed outline.` : ''}</p>`}
-    <div class="row">${n() ? `<button class="main" data-e="publish">Publish ${n()} change${n() > 1 ? 's' : ''}</button>` : ''}${chk ? `<button data-e="next">Next to check</button>` : ''}<button data-e="add">Add a place</button></div>
+    <div class="row">${n() ? `<button class="main" data-e="publish">Publish ${n()} change${n() > 1 ? 's' : ''}</button>` : ''}${chk ? `<button data-e="next">Next to check</button>` : ''}<button data-e="add">Add a place</button><button data-e="record">Record a walk</button></div>
     <div class="links">${n() ? '<button class="link" data-e="copy">Copy the list as CSV</button><button class="link" data-e="drop">Discard changes</button>' : ''}${store.get(TK) ? '<button class="link" data-e="forget">Forget the GitHub key on this phone</button>' : ''}</div>`); redraw();
   }
   const f = (k, label, v, extra = '') => `<label>${label}<input type="text" name="${k}" value="${esc(v)}" autocomplete="off" ${extra}></label>`;
@@ -91,7 +91,7 @@ window.Edit = (() => {
   }
   let dropAsk = false;
   const act = {
-    close, menu: () => { routeLayer.clearLayers(); stopPick(); menu(); }, publish,
+    record() { document.body.classList.remove('editing'); Rec.open(); }, close, menu: () => { routeLayer.clearLayers(); stopPick(); menu(); }, publish,
     next() { const l = all().filter(r => r.status === 'check'), i = l.findIndex(r => r.id === act.last), r = l[(i + 1) % l.length]; act.last = r.id; edit(r.id, true); },
     add: () => spot('Move the map until the ring is on the new place.', null, ll => { const id = 'x-' + Date.now().toString(36); edit(id); cur.pin_lat = ll[0]; cur.pin_lon = ll[1]; App.sel = null; }),
     door: () => hold(c => ['Move the map until the ring is on the main door.', c.door_lat ? [+c.door_lon, +c.door_lat] : App.shapes[c.id]?.at || [+c.pin_lon, +c.pin_lat], ll => { c.door_lat = ll[0]; c.door_lon = ll[1]; back(c); }]),

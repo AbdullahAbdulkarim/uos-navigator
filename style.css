@@ -65,8 +65,19 @@ label.tick{display:flex;gap:10px;align-items:center;min-height:44px}label.tick i
 .end{width:22px!important;height:22px!important;margin:-11px!important;border-radius:50%;background:var(--panel);border:6px solid var(--route)}
 .door{width:18px!important;height:18px!important;margin:-9px!important;border-radius:4px;background:var(--warn);border:3px solid #fff}
 .leaflet-control-attribution{background:var(--panel)!important;color:var(--soft)!important;font-size:11px}.leaflet-control-attribution a{color:inherit!important}
-.trip #bar{display:none}.trip #loc{top:calc(14px + env(safe-area-inset-top))}.trip #note{top:calc(14px + env(safe-area-inset-top))}
+.trip #bar,.record #bar,.guide #bar{display:none}.trip #loc,.record #loc,.guide #loc{top:calc(14px + env(safe-area-inset-top))}.trip #note,.record #note,.guide #note{top:calc(14px + env(safe-area-inset-top))}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}.foot button{min-width:110px}
+/* walk recorder */
+.record #sheet{max-height:72%}.record h3{font-size:16px;margin:16px 0 4px}
+.walk{width:100%;justify-content:space-between;gap:12px;margin-top:6px;text-align:left}.walk span{font-weight:400;font-size:14px;color:var(--soft)}
+.rtop{display:flex;align-items:center;gap:10px}.rtop b{font-size:26px;font-variant-numeric:tabular-nums}.rtop .small{flex:1}.rtop button{background:#b3261e;color:#fff;border-color:#b3261e}
+.dot{width:12px;height:12px;border-radius:50%;background:#d93025;animation:blink 1.6s infinite}@keyframes blink{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.warnbox{width:100%;margin-top:10px;color:var(--warn);border-color:var(--warn);font-weight:500;text-align:left;justify-content:flex-start}
+.floor{display:flex;align-items:center;gap:8px;margin:12px 0}.floor b{font-size:22px;min-width:26px;text-align:center}.floor button{width:48px;padding:0;font-size:22px}.floor .small{flex:1;line-height:1.25;margin-left:6px}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.marks button{min-height:54px;padding:6px}
+#rlast{display:flex;gap:12px;align-items:end;margin-top:10px}#rlast label{flex:1;font-size:14px;color:var(--soft)}
+.rmark{width:24px!important;height:24px!important;margin:-12px!important;border-radius:50%;background:var(--warn);color:var(--land);font-size:13px;font-weight:700;display:grid;place-items:center;border:2px solid var(--panel)}
+audio{width:100%;margin-top:6px}
 /* edit mode */
 #sheet form{display:grid;gap:12px;margin-top:12px}
 #sheet form label:not(.tick){display:grid;gap:4px;font-size:15px;font-weight:600}

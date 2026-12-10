@@ -66,7 +66,7 @@ function tapShape(id) {
 const placeOf = id => [...App.by.values()].find(p => p.ids.includes(id));
 let ready = false; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fit(pts) { const s = $('sheet').getBoundingClientRect(), wide = innerWidth >= 760; map.fitBounds(L.latLngBounds(pts.map(inv)), { paddingTopLeft: wide ? [450, 40] : [30, App.mode === 'trip' ? 30 : 130], paddingBottomRight: wide ? [40, 40] : [60, Math.min(s.height, innerHeight * 0.6) + 24], maxZoom: 18.25, animate: !map._animatingZoom && ready && !calm }); }
-const sheet = h => { document.body.classList.toggle('trip', App.mode === 'trip'); $('sheet').innerHTML = h; $('sheet').scrollTop = 0; };
+const sheet = h => { for (const m of ['trip', 'record', 'guide']) document.body.classList.toggle(m, App.mode === m); $('sheet').innerHTML = h; $('sheet').scrollTop = 0; };
 const badge = p => `<span class="code${p.code ? p.code.length > 5 ? ' long' : '' : ' blank'}">${esc(p.kind === 'gate' ? 'Gate' : p.code || '–')}</span>`;
 
 // ---- screens
@@ -80,7 +80,7 @@ function openPlace(p, move = true) {
   <p class="small">${esc(Core.CAMPUS[p.campus])}${p.old ? `. Old code ${esc(p.old)}` : ''}${App.me ? `. ${Core.metres(Core.dist(App.me.at, p.at))} away in a straight line` : ''}</p>
   ${p.check ? '<p class="small warn">This code or name has not been confirmed yet.</p>' : ''}
   <div class="row"><button class="main" data-a="go">Directions</button>${p.inside ? `<a class="btn" href="${esc(p.inside)}" target="_blank" rel="noopener">View inside</a>` : ''}</div>
-  <div class="links"><button class="link" data-a="from">Start from here</button><button class="link" data-a="share">Copy link</button><a class="link" href="${esc(g)}" target="_blank" rel="noopener">Drive here with Google Maps</a>${store.get('uos-editor') ? '<button class="link" data-a="edit">Edit this building</button>' : ''}</div>`);
+  <div class="links"><button class="link" data-a="from">Start from here</button><button class="link" data-a="share">Copy link</button><a class="link" href="${esc(g)}" target="_blank" rel="noopener">Drive here with Google Maps</a>${store.get('uos-editor') ? '<button class="link" data-a="edit">Edit this building</button><button class="link" data-a="record">Record a walk here</button>' : ''}</div>`);
   if (move) fit(p.ats.length > 1 ? p.ats : [p.at]); redraw();
 }
 const ME = { me: true, title: 'My location' };
@@ -126,7 +126,7 @@ function locate(center) {
   if (!navigator.geolocation || !isSecureContext) return locFail('This page cannot read your location here. Pick a start building instead.');
   App.locErr = ''; let first = !!center;
   watch = navigator.geolocation.watchPosition(p => {
-    const c = p.coords; App.me = { at: [c.longitude, c.latitude], acc: c.accuracy }; App.locErr = '';
+    const c = p.coords; App.lastFix = p; App.onFix?.(p); App.me = { at: [c.longitude, c.latitude], acc: c.accuracy }; App.locErr = '';
     meLayer.clearLayers();
     L.circle(inv(App.me.at), { radius: c.accuracy, interactive: false, stroke: false, fillColor: css('route'), fillOpacity: 0.14 }).addTo(meLayer);
     L.marker(inv(App.me.at), { icon: icon('me'), interactive: false, keyboard: false, zIndexOffset: 900 }).addTo(meLayer);
@@ -173,6 +173,7 @@ function pick(end) { document.body.classList.remove('trip'); App.mode = 'pick'; 
 function pickEnd(p) { const t = App.trip; closeResults(); plan(App.pickEnd === 'from' ? p : t.from, App.pickEnd === 'to' ? p : t.to); }
 
 const acts = {
+  record() { Rec.open(App.sel.code || App.sel.title); },
   edit() { const id = App.sel.ids[0]; Edit.open(); App.tapShape(id); },
   home, go: () => plan(ME, App.sel), from: () => plan(App.sel, null), pickfrom: () => pick('from'), pickto: () => pick('to'), swap: () => plan(App.trip.to, App.trip.from),
   async share() { const u = location.href.split('#')[0] + '#' + App.sel.key; try { await navigator.clipboard.writeText(u); note('Link copied. It opens the map on ' + (App.sel.code || App.sel.title) + '.'); } catch { note(u, 15000); } },
@@ -185,8 +186,10 @@ $('go').innerHTML = Object.entries(AREAS).map(([k, a]) => `<button data-c="${k}"
 $('go').onclick = e => { const k = e.target.dataset.c; if (k) { closeResults(); follow = false; fit(AREAS[k][1]); } };
 function rebuild() { App.by = Core.places(App.drafts ? App.drafts(App.list.rows) : App.list.rows, App.shapes); if (App.sel) App.sel = App.by.get(App.sel.key) || null; redraw(); }
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+  const h = decodeURIComponent(location.hash.slice(1)).trim(); if (!h) return;
+  if (window.Rec?.busy) return;
   if (h === 'edit') return window.Edit?.open();
+  if (h === 'record') return window.Rec?.open();
   const f = h.match(/^from-(.+)$/), p = App.by.get(Core.tight(f ? f[1] : h)) || App.by.get(f ? f[1] : h); if (!p) return;
   if (f) { openPlace(p); plan(p, null); } else openPlace(p);
 }

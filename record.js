@@ -89,10 +89,8 @@ window.Rec = (() => {
     const at = extra.at || S.fix?.at; if (at) L.marker(inv(at), { icon: icon('rmark', id), interactive: false, keyboard: false }).addTo(routeLayer); return m;
   }
   async function photo(f) {
-    const t = now(), m = mark('photo'); try {   // redrawn smaller, which also removes the hidden data a camera adds
-      const u = URL.createObjectURL(f), im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = u; });
-      const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
-      const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82)); await bit({ type: 'photo', id: m.id, t, data: await b.arrayBuffer() });
+    const t = now(), m = mark('photo'); try {
+      const b = await shrink(f, 1600, 0.82); await bit({ type: 'photo', id: m.id, t, data: await b.arrayBuffer() });
     } catch { note('That photo could not be saved.'); }
   }
   const spot = on => { $('rmain').hidden = on; $('rspot').hidden = !on; $('cross').hidden = !on; App.tapMap = on ? ll => map.panTo(ll) : null; if (on) { map.stop(); map.setView(S.fix ? inv(S.fix.at) : map.getCenter(), Math.max(map.getZoom(), 18.5), { animate: false }); } };

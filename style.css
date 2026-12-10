@@ -65,8 +65,19 @@ label.tick{display:flex;gap:10px;align-items:center;min-height:44px}label.tick i
 .end{width:22px!important;height:22px!important;margin:-11px!important;border-radius:50%;background:var(--panel);border:6px solid var(--route)}
 .door{width:18px!important;height:18px!important;margin:-9px!important;border-radius:4px;background:var(--warn);border:3px solid #fff}
 .leaflet-control-attribution{background:var(--panel)!important;color:var(--soft)!important;font-size:11px}.leaflet-control-attribution a{color:inherit!important}
-.trip #bar,.record #bar,.guide #bar{display:none}.trip #loc,.record #loc,.guide #loc{top:calc(14px + env(safe-area-inset-top))}.trip #note,.record #note,.guide #note{top:calc(14px + env(safe-area-inset-top))}
+.trip #bar,.record #bar,.guide #bar,.inside #bar{display:none}.trip #loc,.record #loc,.guide #loc,.inside #loc{top:calc(14px + env(safe-area-inset-top))}.trip #note,.record #note,.guide #note,.inside #note{top:calc(14px + env(safe-area-inset-top))}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}.foot button{min-width:110px}
+/* the way inside */
+.guide #sheet{max-height:68%}.guide h3,.inside h3{font-size:15px;margin:14px 0 6px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}.step>i{width:64px;height:64px;border-radius:16px;background:var(--route);color:light-dark(#fff,#0b1a33);display:grid;place-items:center;font:700 38px/1 "Segoe UI",system-ui,sans-serif}
+.step b{display:block;font-size:20px;line-height:1.25}.step span{color:var(--soft)}
+figure{margin:12px 0 0;position:relative}figure img{display:block;width:100%;max-height:24vh;object-fit:cover;border-radius:12px}figure i{position:absolute;left:50%;bottom:12px;translate:-50% 0;width:56px;height:56px;border-radius:28px;background:#1559d6;color:#fff;display:grid;place-items:center;font:700 32px/1 "Segoe UI",system-ui,sans-serif;border:3px solid #fff}
+.nav{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom));background:var(--panel);padding:8px 0;margin:8px 0 0}.nav>*{min-height:54px;font-size:18px}.nav .main{flex:2 1 auto}
+.eg{background:var(--warn);color:var(--panel);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
+.pic{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px}.pic img{width:110px;height:90px;object-fit:cover;border-radius:8px}.inside #sheet{max-height:60%}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{font-weight:500}
+.spot{width:0!important;height:0!important}.spot b{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:13px;font-weight:700;padding:2px 7px;border-radius:7px;background:var(--panel);border:1.5px solid var(--bldline);color:var(--ink)}
+.spot.high b{transform:translate(-50%,-190%)}.spot.high.bare b{visibility:hidden}.spot.bare b{width:12px;height:12px;padding:0;border-radius:6px}.spot.shut b{text-decoration:line-through;color:var(--warn);border-color:var(--warn)}.spot.on b{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 /* walk recorder */
 .record #sheet{max-height:72%}.record h3{font-size:16px;margin:16px 0 4px}
 .walk{width:100%;justify-content:space-between;gap:12px;margin-top:6px;text-align:left}.walk span{font-weight:400;font-size:14px;color:var(--soft)}

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <div id="map" aria-label="Campus map"></div>
 <header id="bar">
-  <div class="find"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Building code or name" aria-label="Search by building code or name"><button id="clear" aria-label="Clear search" hidden>×</button></div>
+  <div class="find"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Building or room, such as C9-105" aria-label="Search by building code, name or room number"><button id="clear" aria-label="Clear search" hidden>×</button></div>
   <nav id="go" aria-label="Jump to a campus"></nav>
 </header>
 <ul id="results" hidden></ul>
@@ -20,7 +20,10 @@
 <section id="sheet" aria-live="polite"></section>
 <script src="vendor/leaflet.min.js"></script>
 <script src="core.js"></script>
+<script src="indoor.js"></script>
 <script src="app.js"></script>
+<script src="guide.js"></script>
 <script src="edit.js"></script>
 <script src="record.js"></script>
+<script src="inside.js"></script>
 </body></html>

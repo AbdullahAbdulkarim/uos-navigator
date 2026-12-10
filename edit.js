@@ -64,13 +64,13 @@ window.Edit = (() => {
     if (!r.ok) throw Object.assign(Error((await r.json().catch(() => ({}))).message || r.status), { status: r.status }); return r.json();
   };
   const b64 = s => { let o = ''; for (const b of new TextEncoder().encode(s)) o += String.fromCharCode(b); return btoa(o); }, unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
-  function setup(err) {
-    if (!repo()) return menu('Publishing starts working once the map is on its public address. Until then your changes stay on this phone, and you can copy them as CSV.');
+  function setup(err, again = publish, back = 'data-e="menu"') {
+    if (!repo()) return note('Publishing starts working once the map is on its public address. Until then your changes stay on this phone, and you can copy them.', 12000);
     const name = repo().split('/')[1];
-    sheet(`<div class="top"><div><h2>Connect to GitHub once</h2></div><button class="x" data-e="menu" aria-label="Back">×</button></div>${err ? `<p class="warn">${esc(err)}</p>` : ''}
+    sheet(`<div class="top"><div><h2>Connect to GitHub once</h2></div><button class="x" ${back} aria-label="Back">×</button></div>${err ? `<p class="warn">${esc(err)}</p>` : ''}
     <ol class="how"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub’s new key page</a> and sign in.</li><li>Name it “campus map” and choose how long it lasts.</li><li>Under Repository access, choose “Only select repositories”, then <b>${esc(name)}</b>.</li><li>Under Permissions, set <b>Contents</b> to “Read and write”. Nothing else.</li><li>Press Generate, copy the key and paste it here.</li></ol>
     <form id="tf"><label>GitHub key<input type="password" name="t" autocomplete="off" placeholder="github_pat_…"></label><p class="small">It is stored only in this browser. Do not do this on a shared phone.</p><div class="row"><button class="main" type="submit">Save and publish</button></div></form>`);
-    $('tf').onsubmit = e => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; store.set(TK, v); publish(); };
+    $('tf').onsubmit = e => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; store.set(TK, v); again(); };
   }
   async function publish() {
     if (!store.get(TK) || !repo()) return setup();
@@ -104,5 +104,5 @@ window.Edit = (() => {
     async copy() { const t = Core.toCSV({ cols: App.list.cols, rows: all() }); try { await navigator.clipboard.writeText(t); note('Copied the whole list.'); } catch { sheet(`<p>Copy this text:</p><textarea readonly rows="8">${esc(t)}</textarea><div class="row"><button data-e="menu">Back</button></div>`); } },
   };
   $('sheet').addEventListener('click', e => { const a = e.target.closest('[data-e]')?.dataset.e; if (a) act[a](); });
-  return { ready: () => { if (n()) rebuild(); }, open };
+  return { ready: () => { if (n()) rebuild(); }, open, gh: { api, b64, unb64, setup, ready: () => !!(store.get(TK) && repo()), forget: () => store.set(TK, null) } };
 })();

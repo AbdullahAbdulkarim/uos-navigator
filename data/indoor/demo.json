@@ -1,0 +1,294 @@
+{
+ "building": "A3",
+ "example": true,
+ "updated": "2026-12-10",
+ "spots": {
+  "e1": {
+   "floor": "G",
+   "kind": "entrance",
+   "at": [
+    55.474709,
+    25.283727
+   ],
+   "name": "the east entrance"
+  },
+  "e2": {
+   "floor": "G",
+   "kind": "entrance",
+   "at": [
+    55.473755,
+    25.28323
+   ],
+   "name": "the west entrance"
+  },
+  "a": {
+   "floor": "G",
+   "kind": "turn",
+   "at": [
+    55.47458,
+    25.283799
+   ],
+   "name": "the reception desk"
+  },
+  "b": {
+   "floor": "G",
+   "kind": "turn",
+   "at": [
+    55.474431,
+    25.283591
+   ],
+   "note": "The corridor with the glass wall is on your left.",
+   "photos": [
+    {
+     "src": "demo.svg",
+     "to": "s0"
+    }
+   ]
+  },
+  "c": {
+   "floor": "G",
+   "kind": "turn",
+   "at": [
+    55.474262,
+    25.283682
+   ],
+   "rooms": "010-018"
+  },
+  "d": {
+   "floor": "G",
+   "kind": "turn",
+   "at": [
+    55.474441,
+    25.283961
+   ],
+   "rooms": "020-028"
+  },
+  "s0": {
+   "floor": "G",
+   "kind": "stairs",
+   "at": [
+    55.47451,
+    25.283546
+   ]
+  },
+  "l0": {
+   "floor": "G",
+   "kind": "lift",
+   "at": [
+    55.474471,
+    25.28351
+   ]
+  },
+  "s1": {
+   "floor": "1",
+   "kind": "stairs",
+   "at": [
+    55.47451,
+    25.283546
+   ],
+   "face": "m"
+  },
+  "l1": {
+   "floor": "1",
+   "kind": "lift",
+   "at": [
+    55.474471,
+    25.28351
+   ]
+  },
+  "s2": {
+   "floor": "2",
+   "kind": "stairs",
+   "at": [
+    55.47451,
+    25.283546
+   ],
+   "face": "u"
+  },
+  "l2": {
+   "floor": "2",
+   "kind": "lift",
+   "at": [
+    55.474471,
+    25.28351
+   ]
+  },
+  "f": {
+   "floor": "G",
+   "kind": "turn",
+   "at": [
+    55.474153,
+    25.283312
+   ],
+   "rooms": "001-009"
+  },
+  "g": {
+   "floor": "G",
+   "kind": "turn",
+   "at": [
+    55.473894,
+    25.283131
+   ]
+  },
+  "m": {
+   "floor": "1",
+   "kind": "turn",
+   "at": [
+    55.474411,
+    25.2836
+   ],
+   "note": "Follow the sign for the lecture halls.",
+   "photos": [
+    {
+     "src": "demo.svg",
+     "to": "n"
+    }
+   ]
+  },
+  "n": {
+   "floor": "1",
+   "kind": "turn",
+   "at": [
+    55.474262,
+    25.283682
+   ],
+   "rooms": "101-107"
+  },
+  "q": {
+   "floor": "1",
+   "kind": "room",
+   "at": [
+    55.474332,
+    25.283817
+   ],
+   "rooms": "108",
+   "photos": [
+    {
+     "src": "demo.svg"
+    }
+   ]
+  },
+  "r": {
+   "floor": "1",
+   "kind": "turn",
+   "at": [
+    55.47458,
+    25.283799
+   ],
+   "rooms": "110-118"
+  },
+  "u": {
+   "floor": "2",
+   "kind": "turn",
+   "at": [
+    55.474411,
+    25.2836
+   ],
+   "rooms": "201-212"
+  },
+  "v": {
+   "floor": "2",
+   "kind": "room",
+   "at": [
+    55.474262,
+    25.283682
+   ],
+   "name": "Example office",
+   "rooms": "215"
+  }
+ },
+ "links": [
+  [
+   "e1",
+   "a"
+  ],
+  [
+   "a",
+   "b"
+  ],
+  [
+   "a",
+   "d"
+  ],
+  [
+   "d",
+   "c"
+  ],
+  [
+   "c",
+   "b"
+  ],
+  [
+   "b",
+   "s0"
+  ],
+  [
+   "b",
+   "l0"
+  ],
+  [
+   "s0",
+   "s1"
+  ],
+  [
+   "s1",
+   "s2"
+  ],
+  [
+   "l0",
+   "l1"
+  ],
+  [
+   "l1",
+   "l2"
+  ],
+  [
+   "b",
+   "f"
+  ],
+  [
+   "f",
+   "g"
+  ],
+  [
+   "g",
+   "e2"
+  ],
+  [
+   "s1",
+   "m"
+  ],
+  [
+   "l1",
+   "m"
+  ],
+  [
+   "m",
+   "n"
+  ],
+  [
+   "n",
+   "q"
+  ],
+  [
+   "m",
+   "r"
+  ],
+  [
+   "r",
+   "q"
+  ],
+  [
+   "s2",
+   "u"
+  ],
+  [
+   "l2",
+   "u"
+  ],
+  [
+   "u",
+   "v"
+  ]
+ ]
+}

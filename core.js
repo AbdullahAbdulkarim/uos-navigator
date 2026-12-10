@@ -149,6 +149,6 @@ const Core = (() => {
     }
     return best;
   }
-  return { KINDS, CAMPUS, parseCSV, toCSV, norm, tight, places, search, Walk, turns, along, minutes, metres, dist: (a, b) => dist(xy(a), xy(b)) };
+  return { xy, KINDS, CAMPUS, parseCSV, toCSV, norm, tight, places, search, Walk, turns, along, minutes, metres, dist: (a, b) => dist(xy(a), xy(b)) };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

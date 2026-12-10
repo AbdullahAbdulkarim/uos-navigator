@@ -88,7 +88,8 @@ figure{margin:12px 0 0;position:relative}figure img{display:block;width:100%;max
 .marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.marks button{min-height:54px;padding:6px}
 #rlast{display:flex;gap:12px;align-items:end;margin-top:10px}#rlast label{flex:1;font-size:14px;color:var(--soft)}
 .rmark{width:24px!important;height:24px!important;margin:-12px!important;border-radius:50%;background:var(--warn);color:var(--land);font-size:13px;font-weight:700;display:grid;place-items:center;border:2px solid var(--panel)}
-audio{width:100%;margin-top:6px}
+audio,#sheet video[controls]{width:100%;margin-top:6px}#sheet video[controls]{max-height:30vh;background:#000;border-radius:10px}
+#rcam{width:46px;height:60px;object-fit:cover;border-radius:8px;background:#000}#rvid[aria-pressed=true]{border-color:#b3261e;color:light-dark(#b3261e,#ff9d94)}
 /* edit mode */
 #sheet form{display:grid;gap:12px;margin-top:12px}
 #sheet form label:not(.tick){display:grid;gap:4px;font-size:15px;font-weight:600}

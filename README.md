@@ -4,7 +4,7 @@ A phone web page that finds buildings on the University of Sharjah's Main, Fine 
 
 - `data/places.csv` holds every code and name. Change it in the app by adding `#edit` to the address, or edit the file here.
 - `#C9` opens a building, `#from-B1` starts a route there.
-- `#record` records a walk (voice, position, compass, steps, markers, photos) on the phone and saves it as one zip. Never commit those files here, this repository is public.
+- `#record` records a walk (voice, position, compass, steps, markers, photos) on the phone and saves it as one zip, with optional video as separate files. Never commit those files here, this repository is public.
 - `#A3-108` opens a room. The first digit of a room number is its floor.
 - `#demo` shows the indoor guide with made-up rooms.
 - GitHub Pages serves this branch as it is. There is no build step.

@@ -39,7 +39,7 @@ const Core = (() => {
       p.name ||= r.name; p.ar ||= r.name_ar; p.old ||= r.old_code;
       if (/^https:\/\//.test(r.inside_link)) p.inside ||= r.inside_link;
       p.check ||= r.status === 'check';
-      for (const w of (r.wings || '').split(';').map(x => x.trim())) if (w && !p.wings.includes(w)) p.wings.push(w);   // parts with their own code, such as A3A in A3
+      for (const w of (r.wings || '').split(';').map(x => x.trim())) if (w && !p.wings.includes(w)) p.wings.push(w);   // other codes that mean this place: A3A is just A3
       for (const u of (r.departments || '').split(';').map(x => x.trim())) if (u && !p.units.includes(u)) p.units.push(u);
       if (r.door_lat && r.door_lon) p.doors.push([+r.door_lon, +r.door_lat]);
       else if (s?.doors) p.doors.push(...s.doors);

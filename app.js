@@ -81,11 +81,11 @@ async function shrink(file, max, q) {
 function home() { App.mode = 'home'; App.sel = null; App.trip = null; routeLayer.clearLayers(); sheet(''); setHash(''); redraw(); }
 function setHash(h) { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch {} }
 function openPlace(p, move = true, room = null) {
-  App.mode = 'place'; App.room = room; App.tapShape = null; App.sel = p; App.trip = null; routeLayer.clearLayers(); closeResults(); setHash(p.key + (room?.no ? '-' + room.no : ''));
+  App.mode = 'place'; App.room = room; App.tapShape = null; App.sel = p; App.trip = null; routeLayer.clearLayers(); closeResults(); setHash((room?.wing ? Core.tight(room.wing) : p.key) + (room?.no ? '-' + room.no : ''));
   const g = `https://www.google.com/maps/dir/?api=1&destination=${p.goals[0][1]},${p.goals[0][0]}`;
   sheet(`<div class="top">${badge(p)}<div><h2>${esc(p.title)}</h2>${p.ar ? `<div class="ar" lang="ar" dir="auto">${esc(p.ar)}</div>` : ''}</div><button class="x" data-a="home" aria-label="Close">×</button></div>
   ${p.units.length ? `<p>${p.units.map(esc).join('<br>')}</p>` : ''}
-  <p class="small">${esc(Core.CAMPUS[p.campus])}${p.old ? `. Old code ${esc(p.old)}` : ''}${App.me ? `. ${Core.metres(Core.dist(App.me.at, p.at))} away in a straight line` : ''}</p>
+  <p class="small">${esc(Core.CAMPUS[p.campus])}${p.old ? `. Old code ${esc(p.old)}` : ''}${p.wings.length ? `. Includes ${esc(p.wings.join(', '))}` : ''}${App.me ? `. ${Core.metres(Core.dist(App.me.at, p.at))} away in a straight line` : ''}</p>
   ${p.check ? '<p class="small warn">This code or name has not been confirmed yet.</p>' : ''}
   ${room ? `<p><b>${esc(Guide.where(room))}</b></p>` : ''}
   <div class="row"><button class="main" data-a="go">Directions</button>${Guide.of(p) ? '<button data-a="inside">I am already inside</button>' : ''}${p.inside ? `<a class="btn" href="${esc(p.inside)}" target="_blank" rel="noopener">View inside</a>` : ''}</div>
@@ -190,7 +190,7 @@ const acts = {
   edit() { const id = App.sel.ids[0]; Edit.open(); App.tapShape(id); },
   home, go: () => plan(ME, App.sel, App.room), from: () => plan(App.sel, null), pickfrom: () => pick('from'), pickto: () => pick('to'), swap: () => plan(App.trip.to, App.trip.from),
   inside: () => Guide.open(App.sel, App.room), goin: () => Guide.open(App.trip.to, App.trip.room, App.trip.route.entrance), editinside: () => Inside.open(App.sel),
-  async share() { const u = location.href.split('#')[0] + '#' + App.sel.key + (App.room?.no ? '-' + App.room.no : ''); try { await navigator.clipboard.writeText(u); note('Link copied. It opens the map on ' + (App.sel.code || App.sel.title) + '.'); } catch { note(u, 15000); } },
+  async share() { const u = location.href.split('#')[0] + '#' + (App.room?.wing ? Core.tight(App.room.wing) : App.sel.key) + (App.room?.no ? '-' + App.room.no : ''); try { await navigator.clipboard.writeText(u); note('Link copied. It opens the map on ' + (App.sel.code || App.sel.title) + '.'); } catch { note(u, 15000); } },
 };
 $('sheet').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a && acts[a]) acts[a](e); });
 
@@ -206,7 +206,7 @@ function route() {
   if (h === 'record') return window.Rec?.open();
   if (h === 'demo') { const p = App.by.get('a3'); return Guide.of(p) && Guide.open(p, Guide.rooms('A3-108')[0], 'e1'); }
   const rm = !App.by.has(Core.tight(h)) && !App.by.has(h) && Guide.rooms(h)[0]; if (rm) return openPlace(rm.p, true, rm);
-  const f = h.match(/^from-(.+)$/), p = App.by.get(Core.tight(f ? f[1] : h)) || App.by.get(f ? f[1] : h); if (!p) return;
+  const f = h.match(/^from-(.+)$/), p = App.by.get(Core.tight(f ? f[1] : h)) || App.by.get(f ? f[1] : h) || [...App.by.values()].find(x => x.hay.wings.includes(Core.tight(f ? f[1] : h))); if (!p) return;
   if (f) { openPlace(p); plan(p, null); } else openPlace(p);
 }
 addEventListener('hashchange', route);

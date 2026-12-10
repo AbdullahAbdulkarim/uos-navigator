@@ -11,7 +11,7 @@ window.Guide = (() => {
   }
   // what a search for a room, or for a named spot inside, finds
   function rooms(q) {
-    const out = Indoor.ask(App.by, q).map(x => { const b = of(x.p), ids = b?.find(x.no) || []; return { ...x, ids, floor: ids.length ? b.spots[ids[0]].floor : Indoor.floorOf(x.no), title: 'Room ' + x.no }; });
+    const out = Indoor.ask(App.by, q).map(x => { const b = of(x.p), ids = b?.find(x.no) || []; return { ...x, ids, floor: ids.length ? b.spots[ids[0]].floor : Indoor.floorOf(x.no), title: 'Room ' + (x.wing ? x.wing + '-' : '') + x.no }; });
     const n = Core.norm(q); if (n.length > 2) for (const b of all.values()) { const p = App.by.get(b.key); if (p) for (const i in b.spots) { const s = b.spots[i]; if (s.name && (s.kind === 'room' || s.kind === 'other') && n.split(' ').every(w => (' ' + Core.norm(s.name)).includes(' ' + w))) out.push({ p, no: '', spot: i, ids: [i], floor: s.floor, title: s.name }); } }
     return out.slice(0, 12);
   }

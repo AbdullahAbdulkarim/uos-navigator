@@ -34,11 +34,12 @@ const Core = (() => {
       if (!at || !at.every(isFinite)) continue;
       const key = r.code ? tight(r.code) : r.id;
       let p = by.get(key);
-      if (!p) by.set(key, p = { key, ids: [], code: r.code, name: r.name, ar: r.name_ar, old: r.old_code, kind: KINDS[r.kind] ? r.kind : 'other', units: [], check: false, inside: '', doors: [], sides: [], ats: [], campus: s?.campus || (at[1] > 25.297 ? 'medical' : at[0] > 55.4822 && at[1] > 25.2947 ? 'arts' : 'main') });
+      if (!p) by.set(key, p = { key, ids: [], code: r.code, name: r.name, ar: r.name_ar, old: r.old_code, kind: KINDS[r.kind] ? r.kind : 'other', units: [], check: false, inside: '', wings: [], doors: [], sides: [], ats: [], campus: s?.campus || (at[1] > 25.297 ? 'medical' : at[0] > 55.4822 && at[1] > 25.2947 ? 'arts' : 'main') });
       p.ids.push(r.id); p.ats.push(at);
       p.name ||= r.name; p.ar ||= r.name_ar; p.old ||= r.old_code;
       if (/^https:\/\//.test(r.inside_link)) p.inside ||= r.inside_link;
       p.check ||= r.status === 'check';
+      for (const w of (r.wings || '').split(';').map(x => x.trim())) if (w && !p.wings.includes(w)) p.wings.push(w);   // parts with their own code, such as A3A in A3
       for (const u of (r.departments || '').split(';').map(x => x.trim())) if (u && !p.units.includes(u)) p.units.push(u);
       if (r.door_lat && r.door_lon) p.doors.push([+r.door_lon, +r.door_lat]);
       else if (s?.doors) p.doors.push(...s.doors);
@@ -47,7 +48,7 @@ const Core = (() => {
     for (const p of by.values()) {
       p.at = p.ats[0]; p.doorKnown = p.doors.length > 0; p.goals = p.doorKnown ? p.doors : p.sides;
       p.title = p.name || (p.code ? 'Building ' + p.code : 'Unnamed building');
-      p.hay = { code: tight(p.code), old: tight(p.old), name: norm(p.name + ' ' + p.ar), rest: norm([p.units.join(' '), KINDS[p.kind], CAMPUS[p.campus]].join(' ')) };
+      p.hay = { code: tight(p.code), old: tight(p.old), wings: p.wings.map(tight), name: norm(p.name + ' ' + p.ar), rest: norm([p.units.join(' '), KINDS[p.kind], CAMPUS[p.campus]].join(' ')) };
     }
     return by;
   }
@@ -56,7 +57,7 @@ const Core = (() => {
     const words = n.split(' '), out = [];
     for (const p of by.values()) {
       const h = p.hay, all = ' ' + h.name + ' ' + h.rest; let s = 0;
-      if (h.code === t) s = 100; else if (h.old && h.old === t) s = 90; else if (t.length < 4 && h.code.startsWith(t)) s = 70;
+      if (h.code === t || h.wings.includes(t)) s = 100; else if (h.old && h.old === t) s = 90; else if (t.length < 4 && h.code.startsWith(t)) s = 70;
       else if (h.name.startsWith(n)) s = 60; else if (words.every(w => (' ' + h.name).includes(' ' + w))) s = 50;
       else if (words.every(w => all.includes(' ' + w))) s = 40; else if (t.length > 2 && words.every(w => all.includes(w))) s = 20;
       if (s) out.push([s, me ? dist(xy(me), xy(p.at)) : 0, p]);

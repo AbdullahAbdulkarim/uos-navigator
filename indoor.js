@@ -75,7 +75,7 @@ const Indoor = (() => {
   }
   // "A3-108", "a3 room 108", "W12-108" (old codes are still printed on some doors), "a3108"
   function ask(by, q) {
-    const out = [], get = c => { const t = C.tight(c); return t && (by.get(t) || [...by.values()].find(p => p.hay.old === t)); }, put = (c, n) => { const p = get(c); if (p && p.code && !['parking', 'gate'].includes(p.kind) && !out.some(x => x.p === p && x.no === clean(n))) out.push({ p, no: clean(n) }); };
+    const out = [], get = c => { const t = C.tight(c); return t && (by.get(t) || [...by.values()].find(p => p.hay.wings.includes(t)) || [...by.values()].find(p => p.hay.old === t)); }, put = (c, n) => { const p = get(c), wing = p?.wings.find(w => C.tight(w) === C.tight(c)) || ''; if (p && p.code && !['parking', 'gate'].includes(p.kind) && !out.some(x => x.p === p && x.no === clean(n))) out.push({ p, no: clean(n), wing }); };
     const s = String(q).trim(), m = s.match(/^(.+?)[\s\-–\/_.,]+(?:room|rm)?[\s.]*([gb]?\d{2,4}[a-z]?)$/i); if (by.has(C.tight(s))) return out;
     if (m) put(m[1], m[2]);
     const t = C.tight(s); if (!m) for (let i = t.length - 3; i > 0; i--) if (/^\d{3,4}[a-z]?$/.test(t.slice(i))) put(t.slice(0, i), t.slice(i));

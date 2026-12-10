@@ -131,19 +131,20 @@ window.Rec = (() => {
   }
   async function show(id) {
     const w = await tx('walks', 'readonly', s => s.get(id)); if (!w) return open(); sheet('<p>Preparing the file…</p>'); shared = [];
-    const p = await pack(w), ok = navigator.canShare?.({ files: [p.file] }), url = URL.createObjectURL(p.file), n = (k, t) => p.count[k] ? `${p.count[k]} ${t}${p.count[k] > 1 ? 's' : ''}` : ''; shared = [p.file, ...p.video];
+    const p = await pack(w), ok = navigator.canShare?.({ files: [p.file] }), url = URL.createObjectURL(p.file), n = (k, t) => p.count[k] ? `${p.count[k]} ${t}${p.count[k] > 1 ? 's' : ''}` : ''; shared = [p.file, p.small, ...p.video].filter(Boolean);
     sheet(`<div class="top"><div><h2>${esc(w.place)}</h2><span class="small">${new Date(w.t0).toLocaleString()}</span></div><button class="x" data-r="list" aria-label="Back">×</button></div>
     <p>${[clock(p.s.ms), n('mark', 'marker'), n('photo', 'photo'), n('gps', 'position')].filter(Boolean).join(', ')}. ${(p.file.size / 1e6).toFixed(1)} MB.</p>
     ${p.audio.map((b, i) => `<audio controls preload="metadata" src="${URL.createObjectURL(b)}" aria-label="Sound part ${i + 1}"></audio>`).join('') || '<p class="warn">There is no sound in this recording.</p>'}
-    <div class="row">${ok ? '<button class="main" data-r="share">Send or save the file</button>' : ''}<a class="btn${ok ? '' : ' main'}" href="${url}" download="${esc(p.file.name)}">Download</a></div>
-    ${p.video.map((f, i) => `<h3>Video${p.video.length > 1 ? ' part ' + (i + 1) : ''}, ${Math.max(1, Math.round(f.size / 1e6))} MB</h3><video controls playsinline preload="metadata" src="${URL.createObjectURL(f)}"></video><div class="row">${navigator.canShare?.({ files: [f] }) ? `<button data-r="share" data-n="${i + 1}">Send or save the video</button>` : ''}<a class="btn" href="${URL.createObjectURL(f)}" download="${esc(f.name)}">Download video</a></div>`).join('')}
-    <p class="small">Send the file to Claude in your project chat${p.video.length ? ', and the video too. If the video is too big to send, copy it to your computer. The first file already has a picture from every marker tapped while the video was on' : ''}. Keep the recording here until Claude says it arrived.</p><div class="links"><button class="link" data-r="del" data-id="${w.id}">Delete from this phone</button></div>`);
+    <div class="row">${ok ? '<button class="main" data-r="share">Send or save the file</button>' : ''}<a class="btn${ok ? '' : ' main'}" href="${url}" download="${esc(p.file.name)}">Download${p.video.length ? ' everything' : ''}</a></div>
+    ${p.video.length ? `<p class="small">The video is inside this file. If it is too big to send, <a href="${URL.createObjectURL(p.small)}" download="${esc(p.small.name)}">download it without the video</a> (${(p.small.size / 1e6).toFixed(1)} MB) and copy the big one to your computer.</p>` : ''}
+    ${p.video.map((f, i) => `<h3>Video${p.video.length > 1 ? ' part ' + (i + 1) : ''}, ${Math.max(1, Math.round(f.size / 1e6))} MB</h3><video controls playsinline preload="metadata" src="${URL.createObjectURL(f)}"></video><div class="links"><a class="link" href="${URL.createObjectURL(f)}" download="${esc(f.name)}">Download only this video</a></div>`).join('')}
+    <p class="small">Send the file to Claude in your project chat, or copy it to your computer. Keep the recording here until Claude says it arrived.</p><div class="links"><button class="link" data-r="del" data-id="${w.id}">Delete from this phone</button></div>`);
     // the walk on the map, to see at a glance whether the position was any good
     routeLayer.clearLayers(); const g = p.s.events.filter(e => e.k === 'gps' && e.acc <= 60); if (g.length) { L.polyline(g.map(e => inv(e.at)), { color: css('route'), weight: 4, interactive: false }).addTo(routeLayer); fit(g.map(e => e.at)); }
     for (const e of p.s.events) if (e.k === 'mark' && e.at) L.marker(inv(e.at), { icon: icon('rmark', e.id), interactive: false, keyboard: false }).addTo(routeLayer);
   }
 
-  // ---- one zip: walk.json, audio-1.m4a, photos/3.jpg
+  // ---- one zip: walk.json, audio-1.m4a, photos/3.jpg, and the video if there is one
   async function pack(w) {
     const all = await bits(w.id), vid = all.vid, events = all.filter(b => b.type === 'log').flatMap(b => b.rows), labels = {}, gone = new Set(), count = {};
     for (const e of events) { if (e.k === 'label') labels[e.id] = e.label; if (e.k === 'unmark') gone.add(e.id); }
@@ -154,18 +155,20 @@ window.Rec = (() => {
     for (const p of photos) files.push([`photos/${p.id}.jpg`, new Blob([p.data])]);
     const stem = fileName(w), video = (w.video || []).map((v, i) => vid[i] && new File(vid[i], `${stem}-video-${i + 1}.${/mp4/.test(v.mime) ? 'mp4' : 'webm'}`, { type: v.mime.split(';')[0] }));
     const s = { about: 'All times (t, startsAt, ms) are milliseconds from the start. at is [longitude, latitude], acc is metres, head is compass degrees, steps is a running count. A photo has the same number as its mark.', version: 1, place: w.place, started: new Date(w.t0).toISOString(), ms: w.ms || ev.at(-1)?.t || 0, audio: parts, video: video.flatMap((f, i) => f ? [{ file: f.name, startsAt: w.video[i].t0 }] : []), device: w.device, events: ev };
-    return { s, audio, count, video: video.filter(Boolean), file: new File([await zip([['walk.json', new Blob([JSON.stringify(s)])], ...files])], stem + '.zip', { type: 'application/zip' }) };
+    const base = [['walk.json', new Blob([JSON.stringify(s)])], ...files], vids = video.filter(Boolean), make = async (l, n) => new File([await zip(l)], n + '.zip', { type: 'application/zip' });
+    return { s, audio, count, video: vids, file: await make([...base, ...vids.map(f => [f.name, f])], stem), small: vids.length ? await make(base, stem + '-no-video') : null };
   }
   const fileName = w => { const d = new Date(w.t0), z = n => String(n).padStart(2, '0'); return `${w.place.replace(/[^\w-]+/g, '-')}-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`; };
   const T = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });
   async function zip(files) {   // stored, not compressed: sound and photos are compressed already
     const out = [], dir = []; let at = 0, size = 0;
     for (const [name, blob] of files) {
-      const d = new Uint8Array(await blob.arrayBuffer()), nm = new TextEncoder().encode(name); let c = -1; for (let i = 0; i < d.length; i++) c = T[(c ^ d[i]) & 255] ^ (c >>> 8); c = (c ^ -1) >>> 0;
+      const nm = new TextEncoder().encode(name), len = blob.size; let c = -1;
+      for (let o = 0; o < len; o += 4e6) { const d = new Uint8Array(await blob.slice(o, o + 4e6).arrayBuffer()); for (let i = 0; i < d.length; i++) c = T[(c ^ d[i]) & 255] ^ (c >>> 8); } c = (c ^ -1) >>> 0;   // in pieces, a video is too big to hold at once
       const h = new DataView(new ArrayBuffer(30)), e = new DataView(new ArrayBuffer(46));
       h.setUint32(0, 0x04034b50, true); e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true);
-      for (const [v, o] of [[h, 4], [e, 6]]) { v.setUint16(o, 20, true); v.setUint16(o + 2, 0x800, true); v.setUint16(o + 8, 0x21, true); v.setUint32(o + 10, c, true); v.setUint32(o + 14, d.length, true); v.setUint32(o + 18, d.length, true); v.setUint16(o + 22, nm.length, true); }
-      e.setUint32(42, at, true); out.push(h.buffer, nm, d); dir.push(e.buffer, nm); at += 30 + nm.length + d.length; size += 46 + nm.length;
+      for (const [v, o] of [[h, 4], [e, 6]]) { v.setUint16(o, 20, true); v.setUint16(o + 2, 0x800, true); v.setUint16(o + 8, 0x21, true); v.setUint32(o + 10, c, true); v.setUint32(o + 14, len, true); v.setUint32(o + 18, len, true); v.setUint16(o + 22, nm.length, true); }
+      e.setUint32(42, at, true); out.push(h.buffer, nm, blob); dir.push(e.buffer, nm); at += 30 + nm.length + len; size += 46 + nm.length;
     }
     const x = new DataView(new ArrayBuffer(22)); x.setUint32(0, 0x06054b50, true); x.setUint16(8, files.length, true); x.setUint16(10, files.length, true); x.setUint32(12, size, true); x.setUint32(16, at, true);
     return new Blob([...out, ...dir, x.buffer]);

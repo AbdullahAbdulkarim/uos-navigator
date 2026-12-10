@@ -59,7 +59,7 @@ window.Guide = (() => {
     const legs = (l, st) => l?.forEach((i, k) => { if (k && on(i) && on(l[k - 1])) L.polyline([ll(l[k - 1]), ll(i)], { ...o, ...st }).addTo(routeLayer); });
     legs(ids, { color: css('route'), weight: 4, opacity: 0.55, dashArray: '2 8' }); legs(now, { color: css('route'), weight: 7 });
     for (const i in b.spots) if (on(i)) {
-      const x = b.spots[i], t = { entrance: 'In', stairs: 'Stairs', lift: 'Lift' }[x.kind] || x.name || (x.rooms ? x.rooms.split(/[,;]/)[0].trim() + (/[,;]/.test(x.rooms) ? '…' : '') : ''), m = L.marker(ll(i), { icon: icon('spot' + (t ? '' : ' bare') + (x.closed ? ' shut' : '') + (i === sel ? ' on' : '') + (now && (now[0] === i || now.at(-1) === i) ? ' high' : ''), `<b>${esc(t)}</b>`), interactive: !!tap, keyboard: false }).addTo(routeLayer); if (tap) m.on('click', () => tap(i));
+      const x = b.spots[i], full = { entrance: 'In', stairs: 'Stairs', lift: 'Lift' }[x.kind] || (tap && x.name) || (x.kind !== 'turn' || tap ? x.rooms ? x.rooms.split(/[,;]/)[0].trim() + (/[,;]/.test(x.rooms) ? '…' : '') : x.name : '') || '', t = tap || !ids || ids.includes(i) ? full : '', m = L.marker(ll(i), { icon: icon('spot' + (t ? '' : ' bare') + (x.closed ? ' shut' : '') + (i === sel ? ' on' : '') + (now && (now[0] === i || now.at(-1) === i) ? ' high' : ''), `<b>${esc(t)}</b>`), interactive: !!tap, keyboard: false }).addTo(routeLayer); if (tap) m.on('click', () => tap(i));
     }
     if (now) { L.marker(ll(now[0]), { icon: icon('me'), interactive: false, keyboard: false, zIndexOffset: 800 }).addTo(routeLayer); if (now.length > 1) L.marker(ll(now.at(-1)), { icon: icon('end'), interactive: false, keyboard: false, zIndexOffset: 700 }).addTo(routeLayer); }
   }

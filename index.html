@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <div id="map" aria-label="Campus map"></div>
 <header id="bar">
-  <div class="find"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Building, room or place" aria-label="Search for a building, a room number, or something like toilets"><button id="clear" aria-label="Clear search" hidden>×</button></div>
-  <div id="io" role="group" aria-label="Map view"><button data-v="out" aria-pressed="true">Outside</button><button data-v="in" aria-pressed="false">Inside</button></div>
+  <div class="find"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Building, room or place" aria-label="Building, room or place"><button id="clear" aria-label="Clear search" hidden>×</button></div>
+  <div class="bar2"><div id="io" role="group"><button data-v="out" aria-pressed="true">Outside</button><button data-v="in" aria-pressed="false">Inside</button></div><button id="lang">عربي</button></div>
 </header>
 <ul id="results" hidden></ul>
 <div id="note" role="status" hidden></div>
@@ -19,6 +19,7 @@
 <div id="cross" hidden></div>
 <section id="sheet" aria-live="polite"></section>
 <script src="vendor/leaflet.min.js"></script>
+<script src="lang.js"></script>
 <script src="core.js"></script>
 <script src="indoor.js"></script>
 <script src="app.js"></script>

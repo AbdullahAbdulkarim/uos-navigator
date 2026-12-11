@@ -9,6 +9,9 @@ A phone web page that finds buildings on the University of Sharjah's Main, Fine 
 - `#demo` shows the indoor guide with made-up rooms.
 - `#A3:wc` opens a place inside a building by its spot id.
 - The `services` column in `data/places.csv`, and `services` on a spot, hold useful things such as `toilet-m`, `toilet-f`, `toilet-a`, `prayer-m`, `prayer-f`, `punch`, `food`, `water`, `atm`, `print`, `info` and `firstaid`. Separate them with `;` in the CSV. Use the column when only the building is known, and the spot when the exact place is known. `SERVICE` in `core.js` is the full list.
+- The `through` column says if people can walk through a building to the other side: `yes`, `no`, or empty for not checked. Empty ones show up only as the "Shortcuts and shade" option, with a warning. The same question is on the edit form.
+- `data/cuts.json` holds the possible ways through buildings and under car park shades. Most of its doors are guesses from the map. Buildings with an indoor map use their own corridors instead.
+- `lang.js` holds the Arabic for every phrase in the app. Arabic building names are in the `name_ar` column, and spots inside can have `name_ar`, `note_ar` and `short_ar`. Without them the English shows.
 - Vercel and GitHub Pages both serve this branch as it is. There is no build step.
 
 ## Inside a building

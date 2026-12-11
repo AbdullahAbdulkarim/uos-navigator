@@ -33,6 +33,7 @@ window.Inside = (() => {
     sheet(`${top(esc(b.label(id).replace(/^./, c => c.toUpperCase())), 'menu')}<form id="if">
     <label>What is here?<select name="kind">${opt(K, s.kind)}</select></label>
     <label>Name, if it has one<input type="text" name="name" value="${esc(s.name)}" autocomplete="off" placeholder="Such as the reception desk"></label>
+    <label>Arabic name, if you know it<input type="text" name="name_ar" value="${esc(s.name_ar)}" autocomplete="off" dir="rtl" lang="ar"></label>
     <label>Rooms here<input type="text" name="rooms" value="${esc(s.rooms)}" autocomplete="off" placeholder="Such as 101-110, 115"></label>
     <label>Tip for people walking past<input type="text" name="note" value="${esc(s.note)}" autocomplete="off" placeholder="Such as: go through the glass doors"></label>
     ${(lift || s.kind === 'entrance') && Object.keys(same).length ? `<label>${s.kind === 'entrance' ? 'When you come in' : 'When you come out'}, you face<select name="face">${opt({ '': 'Not set', ...same }, s.face || '')}</select></label>` : ''}
@@ -45,7 +46,7 @@ window.Inside = (() => {
   }
   function grab() {
     const f = $('if'), s = E.d.spots[E.cur]; if (!f || !s) return; const d = new FormData(f), v = Object.fromEntries(d), sv = d.getAll('svc'); if (sv.length) s.services = sv; else delete s.services;
-    for (const k of ['kind', 'name', 'rooms', 'note', 'face']) { const x = (v[k] || '').trim(); if (x) s[k] = x; else if (k !== 'face' || f.face) delete s[k]; } if (v.closed) s.closed = true; else delete s.closed;
+    for (const k of ['kind', 'name', 'name_ar', 'rooms', 'note', 'face']) { const x = (v[k] || '').trim(); if (x) s[k] = x; else if (k !== 'face' || f.face) delete s[k]; } if (v.closed) s.closed = true; else delete s.closed;
     f.querySelectorAll('select[data-k]').forEach(x => { const p = s.photos[x.dataset.k]; if (x.value) p.to = x.value; else delete p.to; }); save();
   }
   const uid = () => { let i = 1; while (E.d.spots['s' + i]) i++; return 's' + i; };

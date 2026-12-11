@@ -17,6 +17,7 @@ const ICON = {
   print: '<path d="M7 8V3.500h10V8M6 17H3.500V8h17v9H18M7 13.500h10v7H7z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.200v.3"/>',
   firstaid: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V3.500h6V6M12 10v6M9 13h6"/>',
+  here: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>', tap: '<path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.5"/>',
   room: '<path d="M6 21V3.500h12V21M3.500 21h17M14.500 12v1"/>', other: '<circle cx="12" cy="12" r="4"/>', turn: '<path d="M4 12h15M14 7l5 5-5 5"/>',
 };
 const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.other}</svg>`;
@@ -24,23 +25,24 @@ window.Browse = (() => {
   const S = Core.SERVICES, TILES = ['toilet', 'prayer', 'food', 'parking', 'punch', 'library', 'health', 'all'];
   const bare = s => String(s).replace(/^the /, '').replace(/^./, c => c.toUpperCase()), floorT = f => bare(Indoor.floorName(f));
   const mapped = () => [...Guide.all.keys()].map(k => App.by.get(k)).filter(Boolean);
-  let E = null, last = null, list = [];   // E: the building being looked at from inside. last: the list to go back to
+  let E = null, last = null, list = [], chosenP = null;   // E: the building being looked at from inside. last: the list to go back to
 
   // ---- first screen
-  const home = () => `<button class="grip" data-b="grip" aria-label="Show or hide this panel"></button><h2>What are you looking for?</h2><div class="more">
-    <div class="tiles">${TILES.map(k => `<button data-b="find" data-k="${k}">${ic(k)}<span>${k === 'all' ? 'All buildings' : S[k].name}</span></button>`).join('')}</div>
-    <div class="camp"><span class="small">Show a campus</span>${Object.entries(AREAS).slice(1).map(([k, a]) => `<button data-b="camp" data-k="${k}">${a[0]}</button>`).join('')}</div>
-    <p class="small cr">Unofficial map. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p></div>`;
+  const home = () => `<button class="grip" data-b="grip" aria-label="${T('Show or hide this panel')}"></button><h2>${T('What are you looking for?')}</h2><div class="more">
+    <div class="row dirs"><button class="main" data-b="dirs">${ic('turn')}${T('Directions')}</button></div>
+    <div class="tiles">${TILES.map(k => `<button data-b="find" data-k="${k}">${ic(k)}<span>${k === 'all' ? T('All buildings') : T(S[k].name)}</span></button>`).join('')}</div>
+    <div class="camp"><span class="small">${T('Show a campus')}</span>${Object.entries(AREAS).slice(1).map(([k, a]) => `<button data-b="camp" data-k="${k}">${T(a[0])}</button>`).join('')}</div>
+    <p class="small cr">${T('Unofficial map.')} © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${T('OpenStreetMap contributors')}</a></p></div>`;
 
   // ---- useful places, nearest first
   function gather(cat) {
     const out = [];
     for (const p of App.by.values()) {
-      if (cat === 'all') { if (p.kind !== 'parking') out.push({ p, at: p.at, title: p.title, sub: [p.units.slice(0, 2).join(', '), Core.CAMPUS[p.campus]].filter(Boolean).join('. ') }); continue; }
-      if (S[cat].kinds?.includes(p.kind)) out.push({ p, at: p.at, title: p.title, sub: [p.kind !== 'parking' && p.code, Core.CAMPUS[p.campus]].filter(Boolean).join(', ') });
+      if (cat === 'all') { if (p.kind !== 'parking') out.push({ p, at: p.at, title: nm(p), sub: [p.units.slice(0, 2).map(u => T(u)).join(T(', ')), T(Core.CAMPUS[p.campus])].filter(Boolean).join('. ') }); continue; }
+      if (S[cat].kinds?.includes(p.kind)) out.push({ p, at: p.at, title: nm(p), sub: [p.kind !== 'parking' && p.code, T(Core.CAMPUS[p.campus])].filter(Boolean).join(T(', ')) });
       const b = Guide.of(p), seen = new Set();
-      if (b) for (const i in b.spots) { const s = b.spots[i]; if (!s.closed) for (const v of s.services || []) if (v.split('-')[0] === cat) { seen.add(v); out.push({ p, at: s.at, spot: i, title: Core.SERVICE[v], sub: `Inside ${p.code || p.title}, ${Indoor.onFloor(s.floor)}` }); } }
-      for (const v of p.services) if (v.split('-')[0] === cat && !seen.has(v)) out.push({ p, at: p.at, title: Core.SERVICE[v], sub: `Somewhere inside ${p.code || ''} ${p.title}. The exact spot is not mapped yet.` });
+      if (b) for (const i in b.spots) { const s = b.spots[i]; if (!s.closed) for (const v of s.services || []) if (v.split('-')[0] === cat) { seen.add(v); out.push({ p, at: s.at, spot: i, title: sv(v), v, sub: T('Inside {x}', { x: p.code || nm(p) }) + T(', ') + Indoor.onFloor(s.floor) }); } }
+      for (const v of p.services) if (v.split('-')[0] === cat && !seen.has(v)) out.push({ p, at: p.at, title: sv(v), sub: T('Somewhere inside {x}. The exact spot is not mapped yet.', { x: `${p.code || ''} ${nm(p)}`.trim() }) });
     }
     return out;
   }
@@ -49,24 +51,24 @@ window.Browse = (() => {
     if (cat === 'all') { const n = p => (p.code || '~' + p.title).replace(/\d+/g, d => d.padStart(3, '0')); list.sort((a, b) => n(a.p) < n(b.p) ? -1 : 1); }
     else if (from) { for (const x of list) x.d = Core.dist(from, x.at); list.sort((a, b) => a.d - b.d); }
     last = cat; closeResults(); App.mode = 'find'; App.trip = null; App.room = null; App.tapMap = null; App.tapShape = null; setHash('');
-    const order = cat === 'all' ? 'In order of building code' : here ? 'Nearest to you first' : near ? `Nearest to ${esc(near.code || near.title)} first` : '';
-    sheet(`<div class="top"><div><h2>${cat === 'all' ? 'All buildings' : S[cat].name}</h2><span class="small">${order}</span></div><button class="x" data-a="home" aria-label="Close">×</button></div>
-    ${order ? '' : '<div class="row"><button data-b="locate">Sort by nearest to me</button></div>'}
-    <ul class="list">${list.map((x, i) => `<li><button data-b="item" data-n="${i}">${cat === 'all' ? badge(x.p) : `<i class="pic1">${ic(cat)}</i>`}<span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><small>${here && cat !== 'all' ? Core.metres(x.d) : ''}</small></button></li>`).join('') || '<li class="none">None are on the map yet.</li>'}</ul>
-    ${['toilet', 'punch', 'prayer'].includes(cat) ? `<p class="small">This list is not complete yet. ${codes.length === 1 ? `${esc(codes[0])} is the only building mapped inside so far.` : codes.length ? `Buildings mapped inside so far: ${esc(codes.join(', '))}.` : 'No building is mapped inside yet.'}</p>` : ''}`);
+    const order = cat === 'all' ? T('In order of building code') : here ? T('Nearest to you first') : near ? T('Nearest to {x} first', { x: esc(near.code || nm(near)) }) : '';
+    sheet(`<div class="top"><div><h2>${cat === 'all' ? T('All buildings') : T(S[cat].name)}</h2><span class="small">${order}</span></div><button class="x" data-a="home" aria-label="${T('Close')}">×</button></div>
+    ${order ? '' : `<div class="row"><button data-b="locate">${T('Sort by nearest to me')}</button></div>`}
+    <ul class="list">${list.map((x, i) => `<li><button data-b="item" data-n="${i}">${cat === 'all' ? badge(x.p) : `<i class="pic1">${ic(cat)}</i>`}<span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><small>${here && cat !== 'all' ? Core.metres(x.d) : ''}</small></button></li>`).join('') || `<li class="none">${T('None are on the map yet.')}</li>`}</ul>
+    ${['toilet', 'punch', 'prayer'].includes(cat) ? `<p class="small">${T('This list is not complete yet.')} ${codes.length ? T('Buildings mapped inside so far: {x}.', { x: esc(codes.join(T(', '))) }) : T('No building is mapped inside yet.')}</p>` : ''}`);
     if (cat === 'all') App.sel = null; routeLayer.clearLayers(); redraw();
     if (cat !== 'all') {
       list.forEach((x, i) => L.marker(inv(x.at), { icon: icon(x.spot ? 'pin' : 'pin up', ic(cat)), keyboard: false }).on('click', () => item(i)).addTo(routeLayer));
       const f = list.slice(0, from ? 4 : 40).map(x => x.at); if (f.length) fit(here ? [here, ...f] : f);
     }
   }
-  const item = i => { const x = list[i]; openPlace(x.p, true, x.spot ? Guide.room(x.p, x.spot, x.title) : null); };
+  const item = i => { const x = list[i]; openPlace(x.p, true, x.spot ? Guide.room(x.p, x.spot, Core.SERVICE[x.v]) : null); };
 
   // ---- inside
   function choose(p) {   // which building
-    const m = mapped(); App.mode = 'explore'; App.trip = null; App.room = null; E = null; App.tapMap = null; App.tapShape = null; routeLayer.clearLayers(); closeResults();
-    sheet(`<div class="top"><div><h2>Look inside</h2></div><button class="x" data-a="home" aria-label="Close">×</button></div>${p ? `<p>The inside of ${esc(p.code || p.title)} is not mapped yet.${p.code ? ` Room numbers start with the floor, so ${esc(p.code)}-204 should be on floor 2.` : ''}</p>` : ''}
-    <p class="small">${m.length ? 'You can look inside:' : 'No building is mapped inside yet.'}</p><ul class="list">${m.map(x => `<li><button data-b="enter" data-k="${esc(x.key)}">${badge(x)}<span><b>${esc(x.title)}</b><small>${esc(Guide.of(x).floors.map(floorT).join(', '))}</small></span></button></li>`).join('')}</ul>${p ? `<div class="row"><button data-b="outp" data-k="${esc(p.key)}">Back to ${esc(p.code || p.title)}</button></div>` : ''}`); redraw();
+    const m = mapped(), end = App.hold?.end; App.mode = 'explore'; App.trip = null; chosenP = p; App.room = null; E = null; App.tapMap = null; App.tapShape = null; routeLayer.clearLayers(); closeResults();
+    sheet(`<div class="top"><div><h2>${end ? end === 'from' ? T('Where do you start?') : T('Where do you want to go?') : T('Look inside')}</h2></div><button class="x" ${end ? 'data-b="unhold"' : 'data-a="home"'} aria-label="${T('Close')}">×</button></div>${p ? `<p>${T('The inside of {x} is not mapped yet.', { x: esc(p.code || nm(p)) })}${p.code ? ' ' + T('Room numbers start with the floor, so {x}-204 should be on floor 2.', { x: esc(p.code) }) : ''}</p>` : ''}
+    <p class="small">${m.length ? T('Buildings with an inside map so far:') : T('No building is mapped inside yet.')}</p><ul class="list">${m.map(x => `<li><button data-b="enter" data-k="${esc(x.key)}">${badge(x)}<span><b>${esc(nm(x))}</b><small>${esc(Guide.of(x).floors.map(floorT).join(T(', ')))}</small></span></button></li>`).join('')}</ul>${p ? `<div class="row"><button data-b="outp" data-k="${esc(p.key)}">${T('Back to {x}', { x: esc(p.code || nm(p)) })}</button></div>` : ''}`); redraw();
   }
   function explore(p, { floor, spot, here } = {}) {
     const b = Guide.of(p); if (!b) return choose(p); closeResults(); const same = E?.p.key === p.key;
@@ -76,17 +78,17 @@ window.Browse = (() => {
   const FIXED = { lift: 'Lift', stairs: 'Stairs', entrance: 'Entrances' }, RANK = [...Object.keys(Core.SERVICE), ...Object.keys(FIXED)];
   function types() { const t = new Map(); for (const i in E.b.spots) { const s = E.b.spots[i]; if (!s.closed) for (const v of [...(s.services || []), ...(FIXED[s.kind] ? [s.kind] : [])]) t.set(v, [...(t.get(v) || []), i]); } return [...t].sort((a, b) => RANK.indexOf(a[0]) - RANK.indexOf(b[0])); }
   function show(move) {
-    const { p, b, floor, spot } = E, s = spot && b.spots[spot], eg = b.d.example ? '<p class="eg">Example only. These rooms and photos are made up.</p>' : ''; setHash(p.key + (spot ? ':' + spot : ''));
+    const { p, b, floor, spot } = E, end = App.hold?.end, s = spot && b.spots[spot], eg = b.d.example ? `<p class="eg">${T('Example only. These rooms and photos are made up.')}</p>` : ''; setHash(p.key + (spot ? ':' + spot : ''));
     if (s) {
-      const r = Guide.room(p, spot), sv = (s.services || []).map(v => Core.SERVICE[v]);
-      sheet(`<div class="top"><i class="pic1">${ic((s.services?.[0] || s.kind).split('-')[0])}</i><div><h2>${esc(r.title)}</h2><span class="small">${esc(p.code || p.title)}, ${esc(Indoor.onFloor(s.floor))}</span></div><button class="x" data-b="unspot" aria-label="Back">×</button></div>${eg}
-      ${sv.length && sv[0] !== r.title ? `<p>${esc(sv.join(', '))}</p>` : ''}${s.note ? `<p>${esc(s.note)}</p>` : ''}${s.closed ? '<p class="warn">Closed for now.</p>' : ''}
-      <div class="row">${s.closed ? '' : '<button class="main" data-b="take">Take me there</button>'}<button data-b="iam">I am here</button></div>`);
-    } else sheet(`<button class="grip" data-b="grip" aria-label="Show or hide this panel"></button><div class="top">${badge(p)}<div><h2>Inside ${esc(p.code || p.title)}</h2><span class="small">${esc(floorT(floor))}${p.code ? ', ' + esc(p.title) : ''}</span></div>${mapped().length > 1 ? '<button class="link" data-b="other">Change</button>' : ''}</div>
-      ${b.floors.length > 1 ? `<div class="floors" role="group" aria-label="Floor">${b.floors.map(f => `<button data-b="floor" data-k="${esc(f)}" aria-pressed="${f === floor}">${esc(f)}</button>`).join('')}</div>` : ''}<div class="more">${eg}
-      <p class="hint">${E.here ? `You are at ${esc(b.label(E.here))}. Now tap where you want to go, or search for a room.` : 'Tap a place on the plan, or search for a room above.'}</p>
-      <div class="chips">${types().map(([v, l]) => `<button data-b="type" data-k="${v}">${ic(v.split('-')[0])}${esc(FIXED[v] || Core.SERVICE[v])}${l.length > 1 ? ` (${l.length})` : ''}</button>`).join('')}</div>
-      ${b.d.about ? `<p class="small">${esc(b.d.about)}</p>` : ''}</div>`);
+      const r = Guide.room(p, spot), l = (s.services || []).map(v => sv(v)), tip = b.tip(spot);
+      sheet(`<div class="top"><i class="pic1">${ic((s.services?.[0] || s.kind).split('-')[0])}</i><div><h2>${esc(r.title)}</h2><span class="small">${esc(p.code || nm(p))}${T(', ')}${esc(Indoor.onFloor(s.floor))}</span></div><button class="x" data-b="unspot" aria-label="${T('Back')}">×</button></div>${eg}
+      ${l.length && l[0] !== r.title ? `<p>${esc(l.join(T(', ')))}</p>` : ''}${tip ? `<p>${esc(tip)}</p>` : ''}${s.closed ? `<p class="warn">${T('Closed for now.')}</p>` : ''}
+      <div class="row">${end ? `<button class="main" data-b="use">${end === 'from' ? T('Start here') : T('Go here')}</button>` : `${s.closed ? '' : `<button class="main" data-b="take">${T('Go here')}</button>`}<button data-b="iam">${T('Start here')}</button>`}</div>`);
+    } else sheet(`<button class="grip" data-b="grip" aria-label="${T('Show or hide this panel')}"></button><div class="top">${badge(p)}<div><h2>${end ? end === 'from' ? T('Tap where you start') : T('Tap where you want to go') : T('Inside {x}', { x: esc(p.code || nm(p)) })}</h2><span class="small">${esc(end ? T('Inside {x}', { x: p.code || nm(p) }) + T(', ') + Indoor.onFloor(floor) : floorT(floor) + (p.code ? T(', ') + nm(p) : ''))}</span></div>${end ? `<button class="x" data-b="unhold" aria-label="${T('Close')}">×</button>` : mapped().length > 1 ? `<button class="link" data-b="other">${T('Change')}</button>` : ''}</div>
+      ${b.floors.length > 1 ? `<div class="floors" role="group" aria-label="${T('Floor')}">${b.floors.map(f => `<button data-b="floor" data-k="${esc(f)}" aria-pressed="${f === floor}">${esc(f)}</button>`).join('')}</div>` : ''}<div class="more">${eg}
+      <p class="hint">${E.here ? T('You start at {x}. Now tap where you want to go, or search for a room.', { x: esc(b.label(E.here)) }) : T('Tap a place on the plan, or search for a room above.')}</p>
+      <div class="chips">${types().map(([v, l]) => `<button data-b="type" data-k="${v}">${ic(v.split('-')[0])}${esc(FIXED[v] ? T(FIXED[v]) : sv(v))}${l.length > 1 ? ` (${l.length})` : ''}</button>`).join('')}</div>
+      ${b.d.about ? `<p class="small">${esc(Lang.ar && b.d.about_ar || b.d.about)}</p>` : ''}</div>`);
     App.tapMap = tap; redraw(); draw();
     if (move) { const on = Object.values(b.spots).filter(x => x.floor === floor).map(x => x.at); fit(s ? [...on].sort((x, y) => Core.dist(x, s.at) - Core.dist(y, s.at)).slice(0, 14) : E.many ? E.many.map(i => b.spots[i].at) : on, 19.75); }
   }
@@ -96,11 +98,16 @@ window.Browse = (() => {
     E.many = null; E.spot = i; show(false); const y = map.latLngToContainerPoint(inv(E.b.spots[i].at)).y, h = map.getSize().y - $('sheet').offsetHeight; if (y > h - 30) map.panBy([0, y - h / 2 - 40]);
   }
 
+  // choosing one end of a walk on a floor plan. The walk waits in App.hold.
+  function pickIn(p, end) { App.hold = { trip: App.trip, end }; const m = mapped(); p ||= m.length === 1 ? m[0] : null; p ? explore(p) : choose(); }
+  const again = () => App.mode === 'find' ? find(last) : E ? show(false) : choose(chosenP);
+
   // ---- the switch
   function swap(to) {
+    if (App.hold) return to === 'out' ? resume(App.hold.trip) : null;
     if (to === 'in') {
       if (App.mode === 'guide' || App.mode === 'explore') return; const t = App.trip;
-      if (t?.route?.entrance) return acts.goin();
+      if (t?.route?.indoor || t?.route?.entrance) return acts.goin(); if (t?.route?.out?.length) return acts.goout();
       const p = t ? t.to && !t.to.me ? t.to : null : App.mode === 'find' ? null : App.sel; if (p) return explore(p, { spot: App.room?.ids[0] });
       const m = mapped(), near = App.me && m.map(x => [Core.dist(App.me.at, x.at), x]).sort((a, b) => a[0] - b[0])[0]; return near && near[0] < 90 ? explore(near[1]) : m.length === 1 ? explore(m[0]) : choose();
     }
@@ -108,8 +115,8 @@ window.Browse = (() => {
     if (!E) return window.home(); openPlace(E.p, true, E.spot ? Guide.room(E.p, E.spot) : null);
   }
   function sync() {
-    const i = App.mode === 'guide' || App.mode === 'explore'; for (const b of $('io').children) b.setAttribute('aria-pressed', (b.dataset.v === 'in') === i);
-    if (App.mode !== 'pick') $('q').placeholder = i && App.sel?.code ? `Room in ${App.sel.code}, or any building` : 'Building, room or place'; guard();
+    const i = indoors(); for (const b of $('io').children) b.setAttribute('aria-pressed', (b.dataset.v === 'in') === i);
+    if (App.mode !== 'pick') $('q').placeholder = i && App.sel?.code ? T('Room in {x}, or any building', { x: App.sel.code }) : T('Building, room or place'); guard();
   }
   $('io').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (v) { cancelSearch(); swap(v); } };
 
@@ -118,8 +125,8 @@ window.Browse = (() => {
   function guard() { if (held || (App.mode === 'home' && $('results').hidden)) return; const u = location.pathname + location.search, h = location.hash; try { history.replaceState(null, '', u); history.pushState(1, '', u + h); held = true; } catch {} }
   addEventListener('popstate', e => {
     if (e.state || !held) return; held = false; popped = Date.now(); const m = App.mode, t = App.trip;
-    if (!$('results').hidden) cancelSearch(); else if (m === 'guide') Guide.leave(); else if (m === 'trip') t.to && !t.to.me ? openPlace(t.to, true, t.room) : window.home();
-    else if (m === 'explore' && E?.spot) act.unspot(); else if (m === 'place' && App.back && last) find(last); else if (['place', 'find', 'explore'].includes(m)) window.home(); else if (m !== 'home') note('Use the × button to leave this screen.');
+    if (!$('results').hidden) cancelSearch(); else if (App.hold && !E?.spot) resume(App.hold.trip); else if (m === 'tap') resume(App.tapped); else if (m === 'guide') Guide.leave(); else if (m === 'trip') t.to && !t.to.me && !t.to.pt ? openPlace(t.to, true, t.room) : window.home();
+    else if (m === 'explore' && E?.spot) act.unspot(); else if (m === 'place' && App.back && last) find(last); else if (['place', 'find', 'explore'].includes(m)) window.home(); else if (m !== 'home') note(T('Use the × button to leave this screen.'));
     guard();
   });
 
@@ -129,10 +136,11 @@ window.Browse = (() => {
     enter: b => explore(App.by.get(b.dataset.k)), other: () => choose(), outp: b => openPlace(App.by.get(b.dataset.k)),
     floor(b) { E.floor = b.dataset.k; E.many = null; show(true); }, unspot() { E.spot = null; E.many = null; show(false); },
     type(b) { const l = types().find(x => x[0] === b.dataset.k)[1], f = i => E.b.spots[i].floor; if (!l.some(i => f(i) === E.floor)) E.floor = f(l[0]); const now = l.filter(i => f(i) === E.floor); E.many = now.length > 1 ? now : null; E.spot = now.length > 1 ? null : now[0]; show(true); if (E.many) document.body.classList.add('peek'); },
-    take() { Guide.open(E.p, Guide.room(E.p, E.spot), E.here && E.here !== E.spot ? E.here : null); }, iam() { E.here = E.spot; E.spot = null; show(false); },
+    take() { goTo(E.p, Guide.room(E.p, E.spot), E.here && E.here !== E.spot ? Guide.room(E.p, E.here) : null); },
+    use() { setEnd(App.hold.end, E.p, Guide.room(E.p, E.spot)); }, unhold: () => resume(App.hold.trip), dirs: () => plan(onCampus() ? ME : null, null), iam() { E.here = E.spot; E.spot = null; show(false); },
   };
   $('sheet').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) act[b.dataset.b](b); });
   map.on('dragstart', () => { if (App.mode === 'home' || (App.mode === 'explore' && E && !E.spot)) document.body.classList.add('peek'); });
   map.on('zoomend', () => { if (App.mode === 'explore' && E) draw(); });
-  return { home, find, explore, swap, sync, bare, get popped() { return popped; }, forget: () => { last = null; } };
+  return { home, find, explore, pickIn, again, swap, sync, bare, get popped() { return popped; }, forget: () => { last = null; } };
 })();

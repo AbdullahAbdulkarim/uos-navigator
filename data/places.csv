@@ -1,140 +1,140 @@
-﻿id,code,name,name_ar,old_code,wings,kind,departments,floors,status,door_lat,door_lon,inside_link,note,pin_lat,pin_lon
-l-A-P1,A-P1,Parking A-P1,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.286664,55.47499
-l-A-P2,A-P2,Parking A-P2,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.283065,55.472726
-l-A-P3,A-P3,Parking A-P3,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.280852,55.473546
-l-A-P4,A-P4,Parking A-P4,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.282671,55.474888
-w205027271,A-P5,Parking A-P5,,,,parking,,,ok,,,,,,
-l-A-P6,A-P6,Parking A-P6,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.284212,55.477605
-w204712106,A-P7,Parking A-P7,,,,parking,,,ok,,,,,,
-l-A-P8,A-P8,Parking A-P8,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.286272,55.477502
-r17337263,A1,Ibn Rushd Building,مبنى ابن رشد,M1,,college,College of Sharia and Islamic Studies; Research Institute of Science and Engineering,,ok,,,,,,
-w204724279,A2,Ibn Khaldun Building,مبنى ابن خلدون,M2,,college,"College of Arts, Humanities and Social Sciences; College of Law",,ok,,,,,,
-w204724336,A2,Ibn Khaldun Building,مبنى ابن خلدون,,,college,"College of Arts, Humanities and Social Sciences; College of Law",,ok,,,,,,
-r17337262,A3,Ibn Al-Haytham Building,مبنى ابن الهيثم,M3,A3A,college,College of Graduate Studies,,ok,,,,,,
-w204724255,A4,Dining Hall,مجمع المطاعم,,,food,,,ok,,,,,,
-w204724297,A5,Men's Students Center,مركز الطلاب,,,student,,,ok,,,https://tour.panoee.net/67ceb036f250cdac747c4b38/67cfdf754b056f85b2cec270,,,
-w204712111,A6,Men's Students Forum,منتدى الطلاب,,,student,,,ok,,,,,,
-w371797852,A7,Library Building,مبنى المكتبة,,,library,,,ok,,,,,,
-w204692741,A8,Classrooms,قاعات دراسية,M4,,classrooms,,,ok,,,,,,
-w204692713,A9,College of Business Administration,كلية إدارة الأعمال,M5,,college,College of Computing & Informatics,,ok,,,,,,
-w204692728,A10,Classrooms,قاعات دراسية,M6,,classrooms,,,ok,,,,,,
-w204692712,A11,College of Sciences,كلية العلوم,M7,,college,,,ok,,,,,,
-w204692742,A12,Classrooms,قاعات دراسية,M10,,classrooms,,,ok,,,,,,
-w204692730,A13,College of Engineering,كلية الهندسة,M9,,college,,,ok,,,,,,
-w204692721,A14,Classrooms,قاعات دراسية,M8,,classrooms,,,ok,,,,,,
-w204090212,A15,University of Sharjah Mosque,مسجد جامعة الشارقة,,,mosque,,,ok,,,,,,
-w204717064,A16,Sports Complex - Men,المجمع الرياضي - طلاب,,,sports,,,ok,,,,,,
-w204727090,A17,Innovation Hub,مركز الابتكار,,,college,,,ok,,,,,,
-p-A18,A18,Outdoor sports courts,,,,sports,,,ok,,,,,,
-p-A19,A19,University of Sharjah Stadium,استاد جامعة الشارقة,,,sports,,,ok,,,,,,
-p-A20,A20,Classrooms,قاعات دراسية,M7A,,classrooms,,,ok,,,,,,
-l-B-P1,B-P1,Parking B-P1,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.287768,55.4758
-l-B-P2,B-P2,Parking B-P2,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.288602,55.476412
-w204702512,B1,Main Building,المبنى الرئيسي,M11,,admin,,,ok,,,,,,
-w204702510,B2,Office of the Registrar,مكتب مسجل الجامعة,M11A,,admin,,,ok,,,,,,
-w204709036,B3,Central Laboratories,المختبرات المركزية,M12,,labs,,,ok,,,,,,
-w204709047,B4,Central Laboratories,المختبرات المركزية,W12,,labs,,,ok,,,,,,
-l-C-P1,C-P1,Parking C-P1,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.289622,55.477161
-l-C-P2,C-P2,Parking C-P2,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.292893,55.479932
-l-C-P3,C-P3,Parking C-P3,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.294361,55.482025
-l-C-P4,C-P4,Parking C-P4,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.293777,55.483026
-l-C-P5,C-P5,Parking C-P5,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.292451,55.482053
-l-C-P6,C-P6,Parking C-P6,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.291278,55.481191
-l-C-P7,C-P7,Parking C-P7,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.290726,55.480786
-l-C-P8,C-P8,Parking C-P8,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.289376,55.47981
-w204709018,C-P9,Parking C-P9,,,,parking,,,ok,,,,,,
-w204712116,C1,Al Ghazali Building,مبنى الغزالي,,,college,College of Sharia and Islamic Studies; College of Law,,ok,,,,,,
-w204709041,C2,Al Farabi Building,مبنى الفارابي,,,college,"College of Arts, Humanities and Social Sciences; College of Public Policy",,ok,,,,,,
-w204709046,C2,Al Farabi Building,مبنى الفارابي,,,college,"College of Arts, Humanities and Social Sciences; College of Public Policy",,ok,,,,,,
-w204709054,C2,Al Farabi Building,مبنى الفارابي,,,college,"College of Arts, Humanities and Social Sciences; College of Public Policy",,ok,,,,,,
-w204709031,C3,"College of Arts, Humanities and Social Sciences",كلية الآداب والعلوم الإنسانية والاجتماعية,,,college,,,ok,,,,,,
-w204709023,C4,Dining Hall,مجمع المطاعم,,,food,,,ok,,,,,,
-w204712084,C5,Women's Students Center,مركز الطالبات,,,student,,,ok,,,,,,
-w204709022,C6,Women's Students Forum,منتدى الطالبات,,,student,,,ok,,,,,,
-w376414702,C7,Library Building,مبنى المكتبة,,,library,,,ok,,,,,,
-w204709021,C8,Classrooms,قاعات دراسية,W4,,classrooms,,,ok,,,,,,
-w204709053,C9,College of Computing and Informatics,كلية الحوسبة والمعلوماتية,W5,,college,,,ok,,,,,,
-w204709049,C10,College of Business Administration,كلية إدارة الأعمال,W6,,college,,,ok,,,,,,
-w204709029,C11,College of Communication,كلية الاتصال,W7,,college,,,ok,,,https://tour.panoee.net/university-vr-tour/61f6b159d5728963d6ca9eb0,,,
-w204705593,C12,Classrooms,قاعات دراسية,W10,,classrooms,,,ok,,,,,,
-w204705594,C13,College of Engineering,كلية الهندسة,W9,,college,,,ok,,,,,,
-w204705595,C14,Classrooms,قاعات دراسية,W8,,classrooms,,,ok,,,,,,
-w204712131,C15,Sports Complex - Women,المجمع الرياضي - طالبات,,,sports,,,ok,,,,,,
-p-C16,C16,Classrooms,قاعات دراسية,W7A,,classrooms,,,ok,,,,,,
-w204883558,D1,College of Fine Arts and Design,كلية الفنون الجميلة والتصميم,M22,,college,,,check,,,https://tour.panoee.net/university-vr-tour/6267451ec41cc33c472364c3,"D1 is on the University's Visit Campus page and M22 in the college catalogue. The college moved to the University of the Arts Sharjah in December 2025, so the sign may change.",,
-l-E-P1,E-P1,Parking E-P1,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.302053,55.487176
-l-E-P2,E-P2,Parking E-P2,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.299107,55.484906
-l-E-P3,E-P3,Parking E-P3,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.298592,55.486584
-l-E-P4,E-P4,Parking E-P4,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.300054,55.488783
-l-E-P5,E-P5,Parking E-P5,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.302262,55.489708
-l-E-P6,E-P6,Parking E-P6,,,,parking,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.303595,55.48868
-w204562436,E1,Jabir Bin Hayyan Building,مبنى جابر بن حيان,M23,,college,College of Pharmacy; College of Health Sciences,,ok,,,https://tour.panoee.net/university-vr-tour/6273b75d7df89812ad1b567b,,,
-p-E2,E2,Al Razi Auditorium,مسرح الرازي,,,other,,,ok,,,,,25.300637,55.486686
-w204562437,E3,Administration Building of the Colleges of Medical and Health Sciences,المبنى الإداري لكليات الطب والعلوم الصحية,,,admin,,,ok,,,,,,
-p-E4,E4,Library Building,مبنى المكتبة,M26,,library,,,ok,,,,,25.301615,55.48753
-w204579327,E5,College of Medicine,كلية الطب,M27,,college,,,ok,,,,,,
-w204573798,E6,Research Institute for Medical and Health Sciences,معهد البحوث الطبية والعلوم الصحية,,,labs,,,ok,,,,,,
-p-E6A,E6A,,,,,other,,,check,,,,,25.301474,55.488827
-w204573797,E7,Ibn Sina Building,مبنى ابن سينا,M31,,college,Clinical Surgical Training Center; Diabetes Center,,ok,,,,,,
-w204573765,E8,Dining Hall,مجمع المطاعم,,,food,,,ok,,,,,,
-w204573774,E9,College of Dental Medicine,كلية طب الأسنان,M28,,college,,,ok,,,,,,
-p-E9A,E9A,,,,,other,,,check,,,,,25.29929,55.487148
-w204573790,E10,,,,,other,,,check,,,,,,
-w204582586,E11,University Dental Hospital Sharjah,مستشفى الأسنان الجامعي بالشارقة,,,health,,,ok,,,,,,
-p-E16,E16,,,,,other,,,check,,,,"May be lecture hall M27A or M27B (prefab, 2024). Check the sign.",,
-p-E17,E17,,,,,other,,,check,,,,"May be lecture hall M27A or M27B (prefab, 2024). Check the sign.",,
-p-E18,E18,,,,,other,,,check,,,,May be lecture hall M23B (prefab). Check the sign.,,
-p-E19,E19,,,,,other,,,check,,,,May be lecture hall M23B (prefab). Check the sign.,,
-p-F1,F1,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-p-F2,F2,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-p-F3,F3,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-r2749597,G1,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,ok,,,,,,
-r2749595,G2,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,ok,,,,,,
-r2749596,G3,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,ok,,,,,,
-w204724263,G4,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,ok,,,,,,
-w204727081,G5,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,ok,,,,,,
-w204727094,G5,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,ok,,,,,,
-w204724295,G6,Students Dormitories Administration - Men,إدارة السكن الجامعي - طلاب,,,admin,,,ok,,,,,,
-l-Gate-A1,Gate A1,Gate A1,,,,gate,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.285611,55.473639
-l-Gate-Al-Khawarzmi,Gate Al Khawarzmi,Gate Al Khawarzmi,,,,gate,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.29684,55.485312
-l-Gate-Al-Zahrawi,Gate Al Zahrawi,Gate Al Zahrawi,,,,gate,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.285679,55.480801
-l-Gate-B,Gate B,Gate B,,,,gate,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.28837,55.475664
-l-Gate-C1,Gate C1,Gate C1,,,,gate,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.29111,55.477675
-l-Gate-E1,Gate E1,Gate E1,,,,gate,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.302082,55.485627
-l-Gate-E2,Gate E2,Gate E2,,,,gate,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.297322,55.485131
-w204881242,H1,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-w204881245,H1,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-w204881276,H2,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-r2749978,H3,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-r2749979,H4,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-r2749977,H5,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-r2749980,H6,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-w204881637,H7,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-w204881623,H8,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,ok,,,,,,
-w204881271,H9,,,,,other,,,check,,,,,,
-w204881255,H10,Students Dormitories Administration - Women,إدارة السكن الجامعي - طالبات,,,admin,,,ok,,,,,,
-w1249051974,,,,,,other,,,check,,,,,,
-w1250811015,,Enclosed corridor,,,,corridor,,,ok,,,,,,
-w1255249152,,,,,,other,,,check,,,,,,
-w1255249153,,,,,,other,,,check,,,,,,
-w1262467028,,,,,,other,,,check,,,,,,
-w1262503166,,,,,,other,,,check,,,,,,
-w1262503167,,,,,,other,,,check,,,,,,
-w204562411,,,,,,other,,,check,,,,,,
-w204573773,,University Hospital,مستشفى الجامعة,,,health,,,ok,,,,,,
-w204576813,,,,,,other,,,check,,,,,,
-w204579313,,,,,,other,,,check,,,,,,
-w204582588,,,,,,other,,,check,,,,,,
-w204582604,,,,,,other,,,check,,,,,,
-w204702505,,Enclosed corridor,,,,corridor,,,ok,,,,,,
-w204702508,,Enclosed corridor,,,,corridor,,,ok,,,,,,
-w204712083,,Enclosed corridor,,,,corridor,,,ok,,,,,,
-w204712125,,Enclosed corridor,,,,corridor,,,ok,,,,,,
-w204712126,,,,,,other,,,check,,,,,,
-w204724328,,,,,,other,,,check,,,,,,
-w204764202,,,,,,other,,,check,,,,,,
-w204881264,,,,,,other,,,check,,,,,,
-w204883566,,,,,,other,,,check,,,,,,
-w205015605,,,,,,other,,,check,,,,,,
-w205015607,,,,,,other,,,check,,,,,,
-w205015630,,,,,,other,,,check,,,,,,
+﻿id,code,name,name_ar,old_code,wings,kind,departments,services,floors,status,door_lat,door_lon,inside_link,note,pin_lat,pin_lon
+l-A-P1,A-P1,Parking A-P1,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.286664,55.47499
+l-A-P2,A-P2,Parking A-P2,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.283065,55.472726
+l-A-P3,A-P3,Parking A-P3,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.280852,55.473546
+l-A-P4,A-P4,Parking A-P4,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.282671,55.474888
+w205027271,A-P5,Parking A-P5,,,,parking,,,,ok,,,,,,
+l-A-P6,A-P6,Parking A-P6,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.284212,55.477605
+w204712106,A-P7,Parking A-P7,,,,parking,,,,ok,,,,,,
+l-A-P8,A-P8,Parking A-P8,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.286272,55.477502
+r17337263,A1,Ibn Rushd Building,مبنى ابن رشد,M1,,college,College of Sharia and Islamic Studies; Research Institute of Science and Engineering,,,ok,,,,,,
+w204724279,A2,Ibn Khaldun Building,مبنى ابن خلدون,M2,,college,"College of Arts, Humanities and Social Sciences; College of Law",,,ok,,,,,,
+w204724336,A2,Ibn Khaldun Building,مبنى ابن خلدون,,,college,"College of Arts, Humanities and Social Sciences; College of Law",,,ok,,,,,,
+r17337262,A3,Ibn Al-Haytham Building,مبنى ابن الهيثم,M3,A3A,college,College of Graduate Studies,,,ok,,,,,,
+w204724255,A4,Dining Hall,مجمع المطاعم,,,food,,,,ok,,,,,,
+w204724297,A5,Men's Students Center,مركز الطلاب,,,student,,,,ok,,,https://tour.panoee.net/67ceb036f250cdac747c4b38/67cfdf754b056f85b2cec270,,,
+w204712111,A6,Men's Students Forum,منتدى الطلاب,,,student,,,,ok,,,,,,
+w371797852,A7,Library Building,مبنى المكتبة,,,library,,,,ok,,,,,,
+w204692741,A8,Classrooms,قاعات دراسية,M4,,classrooms,,,,ok,,,,,,
+w204692713,A9,College of Business Administration,كلية إدارة الأعمال,M5,,college,College of Computing & Informatics,,,ok,,,,,,
+w204692728,A10,Classrooms,قاعات دراسية,M6,,classrooms,,,,ok,,,,,,
+w204692712,A11,College of Sciences,كلية العلوم,M7,,college,,,,ok,,,,,,
+w204692742,A12,Classrooms,قاعات دراسية,M10,,classrooms,,,,ok,,,,,,
+w204692730,A13,College of Engineering,كلية الهندسة,M9,,college,,,,ok,,,,,,
+w204692721,A14,Classrooms,قاعات دراسية,M8,,classrooms,,,,ok,,,,,,
+w204090212,A15,University of Sharjah Mosque,مسجد جامعة الشارقة,,,mosque,,,,ok,,,,,,
+w204717064,A16,Sports Complex - Men,المجمع الرياضي - طلاب,,,sports,,,,ok,,,,,,
+w204727090,A17,Innovation Hub,مركز الابتكار,,,college,,,,ok,,,,,,
+p-A18,A18,Outdoor sports courts,,,,sports,,,,ok,,,,,,
+p-A19,A19,University of Sharjah Stadium,استاد جامعة الشارقة,,,sports,,,,ok,,,,,,
+p-A20,A20,Classrooms,قاعات دراسية,M7A,,classrooms,,,,ok,,,,,,
+l-B-P1,B-P1,Parking B-P1,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.287768,55.4758
+l-B-P2,B-P2,Parking B-P2,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.288602,55.476412
+w204702512,B1,Main Building,المبنى الرئيسي,M11,,admin,,,,ok,,,,,,
+w204702510,B2,Office of the Registrar,مكتب مسجل الجامعة,M11A,,admin,,,,ok,,,,,,
+w204709036,B3,Central Laboratories,المختبرات المركزية,M12,,labs,,,,ok,,,,,,
+w204709047,B4,Central Laboratories,المختبرات المركزية,W12,,labs,,,,ok,,,,,,
+l-C-P1,C-P1,Parking C-P1,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.289622,55.477161
+l-C-P2,C-P2,Parking C-P2,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.292893,55.479932
+l-C-P3,C-P3,Parking C-P3,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.294361,55.482025
+l-C-P4,C-P4,Parking C-P4,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.293777,55.483026
+l-C-P5,C-P5,Parking C-P5,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.292451,55.482053
+l-C-P6,C-P6,Parking C-P6,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.291278,55.481191
+l-C-P7,C-P7,Parking C-P7,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.290726,55.480786
+l-C-P8,C-P8,Parking C-P8,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.289376,55.47981
+w204709018,C-P9,Parking C-P9,,,,parking,,,,ok,,,,,,
+w204712116,C1,Al Ghazali Building,مبنى الغزالي,,,college,College of Sharia and Islamic Studies; College of Law,,,ok,,,,,,
+w204709041,C2,Al Farabi Building,مبنى الفارابي,,,college,"College of Arts, Humanities and Social Sciences; College of Public Policy",,,ok,,,,,,
+w204709046,C2,Al Farabi Building,مبنى الفارابي,,,college,"College of Arts, Humanities and Social Sciences; College of Public Policy",,,ok,,,,,,
+w204709054,C2,Al Farabi Building,مبنى الفارابي,,,college,"College of Arts, Humanities and Social Sciences; College of Public Policy",,,ok,,,,,,
+w204709031,C3,"College of Arts, Humanities and Social Sciences",كلية الآداب والعلوم الإنسانية والاجتماعية,,,college,,,,ok,,,,,,
+w204709023,C4,Dining Hall,مجمع المطاعم,,,food,,,,ok,,,,,,
+w204712084,C5,Women's Students Center,مركز الطالبات,,,student,,,,ok,,,,,,
+w204709022,C6,Women's Students Forum,منتدى الطالبات,,,student,,,,ok,,,,,,
+w376414702,C7,Library Building,مبنى المكتبة,,,library,,,,ok,,,,,,
+w204709021,C8,Classrooms,قاعات دراسية,W4,,classrooms,,,,ok,,,,,,
+w204709053,C9,College of Computing and Informatics,كلية الحوسبة والمعلوماتية,W5,,college,,,,ok,,,,,,
+w204709049,C10,College of Business Administration,كلية إدارة الأعمال,W6,,college,,,,ok,,,,,,
+w204709029,C11,College of Communication,كلية الاتصال,W7,,college,,,,ok,,,https://tour.panoee.net/university-vr-tour/61f6b159d5728963d6ca9eb0,,,
+w204705593,C12,Classrooms,قاعات دراسية,W10,,classrooms,,,,ok,,,,,,
+w204705594,C13,College of Engineering,كلية الهندسة,W9,,college,,,,ok,,,,,,
+w204705595,C14,Classrooms,قاعات دراسية,W8,,classrooms,,,,ok,,,,,,
+w204712131,C15,Sports Complex - Women,المجمع الرياضي - طالبات,,,sports,,,,ok,,,,,,
+p-C16,C16,Classrooms,قاعات دراسية,W7A,,classrooms,,,,ok,,,,,,
+w204883558,D1,College of Fine Arts and Design,كلية الفنون الجميلة والتصميم,M22,,college,,,,check,,,https://tour.panoee.net/university-vr-tour/6267451ec41cc33c472364c3,"D1 is on the University's Visit Campus page and M22 in the college catalogue. The college moved to the University of the Arts Sharjah in December 2025, so the sign may change.",,
+l-E-P1,E-P1,Parking E-P1,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.302053,55.487176
+l-E-P2,E-P2,Parking E-P2,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.299107,55.484906
+l-E-P3,E-P3,Parking E-P3,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.298592,55.486584
+l-E-P4,E-P4,Parking E-P4,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.300054,55.488783
+l-E-P5,E-P5,Parking E-P5,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.302262,55.489708
+l-E-P6,E-P6,Parking E-P6,,,,parking,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.303595,55.48868
+w204562436,E1,Jabir Bin Hayyan Building,مبنى جابر بن حيان,M23,,college,College of Pharmacy; College of Health Sciences,,,ok,,,https://tour.panoee.net/university-vr-tour/6273b75d7df89812ad1b567b,,,
+p-E2,E2,Al Razi Auditorium,مسرح الرازي,,,other,,,,ok,,,,,25.300637,55.486686
+w204562437,E3,Administration Building of the Colleges of Medical and Health Sciences,المبنى الإداري لكليات الطب والعلوم الصحية,,,admin,,,,ok,,,,,,
+p-E4,E4,Library Building,مبنى المكتبة,M26,,library,,,,ok,,,,,25.301615,55.48753
+w204579327,E5,College of Medicine,كلية الطب,M27,,college,,,,ok,,,,,,
+w204573798,E6,Research Institute for Medical and Health Sciences,معهد البحوث الطبية والعلوم الصحية,,,labs,,,,ok,,,,,,
+p-E6A,E6A,,,,,other,,,,check,,,,,25.301474,55.488827
+w204573797,E7,Ibn Sina Building,مبنى ابن سينا,M31,,college,Clinical Surgical Training Center; Diabetes Center,,,ok,,,,,,
+w204573765,E8,Dining Hall,مجمع المطاعم,,,food,,,,ok,,,,,,
+w204573774,E9,College of Dental Medicine,كلية طب الأسنان,M28,,college,,,,ok,,,,,,
+p-E9A,E9A,,,,,other,,,,check,,,,,25.29929,55.487148
+w204573790,E10,,,,,other,,,,check,,,,,,
+w204582586,E11,University Dental Hospital Sharjah,مستشفى الأسنان الجامعي بالشارقة,,,health,,,,ok,,,,,,
+p-E16,E16,,,,,other,,,,check,,,,"May be lecture hall M27A or M27B (prefab, 2024). Check the sign.",,
+p-E17,E17,,,,,other,,,,check,,,,"May be lecture hall M27A or M27B (prefab, 2024). Check the sign.",,
+p-E18,E18,,,,,other,,,,check,,,,May be lecture hall M23B (prefab). Check the sign.,,
+p-E19,E19,,,,,other,,,,check,,,,May be lecture hall M23B (prefab). Check the sign.,,
+p-F1,F1,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+p-F2,F2,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+p-F3,F3,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+r2749597,G1,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,,ok,,,,,,
+r2749595,G2,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,,ok,,,,,,
+r2749596,G3,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,,ok,,,,,,
+w204724263,G4,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,,ok,,,,,,
+w204727081,G5,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,,ok,,,,,,
+w204727094,G5,University Dorms - Men,السكن الجامعي - طلاب,,,dorm,,,,ok,,,,,,
+w204724295,G6,Students Dormitories Administration - Men,إدارة السكن الجامعي - طلاب,,,admin,,,,ok,,,,,,
+l-Gate-A1,Gate A1,Gate A1,,,,gate,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.285611,55.473639
+l-Gate-Al-Khawarzmi,Gate Al Khawarzmi,Gate Al Khawarzmi,,,,gate,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.29684,55.485312
+l-Gate-Al-Zahrawi,Gate Al Zahrawi,Gate Al Zahrawi,,,,gate,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.285679,55.480801
+l-Gate-B,Gate B,Gate B,,,,gate,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.28837,55.475664
+l-Gate-C1,Gate C1,Gate C1,,,,gate,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.29111,55.477675
+l-Gate-E1,Gate E1,Gate E1,,,,gate,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.302082,55.485627
+l-Gate-E2,Gate E2,Gate E2,,,,gate,,,,ok,,,,Position read off the University's 2026 map. It can be 15 to 20 m out.,25.297322,55.485131
+w204881242,H1,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+w204881245,H1,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+w204881276,H2,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+r2749978,H3,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+r2749979,H4,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+r2749977,H5,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+r2749980,H6,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+w204881637,H7,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+w204881623,H8,University Dorms - Women,السكن الجامعي - طالبات,,,dorm,,,,ok,,,,,,
+w204881271,H9,,,,,other,,,,check,,,,,,
+w204881255,H10,Students Dormitories Administration - Women,إدارة السكن الجامعي - طالبات,,,admin,,,,ok,,,,,,
+w1249051974,,,,,,other,,,,check,,,,,,
+w1250811015,,Enclosed corridor,,,,corridor,,,,ok,,,,,,
+w1255249152,,,,,,other,,,,check,,,,,,
+w1255249153,,,,,,other,,,,check,,,,,,
+w1262467028,,,,,,other,,,,check,,,,,,
+w1262503166,,,,,,other,,,,check,,,,,,
+w1262503167,,,,,,other,,,,check,,,,,,
+w204562411,,,,,,other,,,,check,,,,,,
+w204573773,,University Hospital,مستشفى الجامعة,,,health,,,,ok,,,,,,
+w204576813,,,,,,other,,,,check,,,,,,
+w204579313,,,,,,other,,,,check,,,,,,
+w204582588,,,,,,other,,,,check,,,,,,
+w204582604,,,,,,other,,,,check,,,,,,
+w204702505,,Enclosed corridor,,,,corridor,,,,ok,,,,,,
+w204702508,,Enclosed corridor,,,,corridor,,,,ok,,,,,,
+w204712083,,Enclosed corridor,,,,corridor,,,,ok,,,,,,
+w204712125,,Enclosed corridor,,,,corridor,,,,ok,,,,,,
+w204712126,,,,,,other,,,,check,,,,,,
+w204724328,,,,,,other,,,,check,,,,,,
+w204764202,,,,,,other,,,,check,,,,,,
+w204881264,,,,,,other,,,,check,,,,,,
+w204883566,,,,,,other,,,,check,,,,,,
+w205015605,,,,,,other,,,,check,,,,,,
+w205015607,,,,,,other,,,,check,,,,,,
+w205015630,,,,,,other,,,,check,,,,,,

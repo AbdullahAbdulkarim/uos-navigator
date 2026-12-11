@@ -11,10 +11,13 @@ window.Guide = (() => {
   }
   // what a search for a room, or for a named spot inside, finds
   function rooms(q) {
-    const out = Indoor.ask(App.by, q).map(x => { const b = of(x.p), ids = b?.find(x.no) || []; return { ...x, ids, floor: ids.length ? b.spots[ids[0]].floor : Indoor.floorOf(x.no), title: 'Room ' + x.no }; });
-    const n = Core.norm(q); if (n.length > 2) for (const b of all.values()) { const p = App.by.get(b.key); if (p) for (const i in b.spots) { const s = b.spots[i]; if (s.name && (s.kind === 'room' || s.kind === 'other') && n.split(' ').every(w => (' ' + Core.norm(s.name)).includes(' ' + w))) out.push({ p, no: '', spot: i, ids: [i], floor: s.floor, title: s.name }); } }
+    const no = String(q).trim().match(/^(?:room\s*)?([gb]?\d{2,4}[a-z]?)$/i)?.[1];   // a bare number: look in the mapped buildings
+    const out = (no ? [...all.values()].filter(b => b.find(no).length || App.sel?.key === b.key).map(b => ({ p: App.by.get(b.key), no: Indoor.clean(no) })).filter(x => x.p) : Indoor.ask(App.by, q)).map(x => { const b = of(x.p), ids = b?.find(x.no) || []; return { ...x, ids, floor: ids.length ? b.spots[ids[0]].floor : Indoor.floorOf(x.no), title: (ids.length === 1 && b.spots[ids[0]].kind === 'room' && b.spots[ids[0]].name) || 'Room ' + x.no }; });
+    const n = Core.norm(q); if (n.length > 2) for (const b of all.values()) { const p = App.by.get(b.key); if (p) for (const i in b.spots) { const s = b.spots[i]; if (s.name && !out.some(o => o.p === p && o.ids.includes(i)) && (s.kind === 'room' || s.kind === 'other') && n.split(' ').every(w => (' ' + Core.norm(s.name)).includes(' ' + w))) out.push(room(p, i)); } }
     return out.slice(0, 12);
   }
+  // a spot as a place to go to
+  function room(p, i, title) { const b = of(p), s = b.spots[i], no = /^[\w-]+$/.test((s.rooms || '').trim()) && !/^\d+-\d+$/.test(s.rooms.trim()) ? Indoor.clean(s.rooms) : ''; return { p, no, spot: i, ids: [i], floor: s.floor, title: title || (s.kind === 'turn' && s.services?.length ? Core.SERVICE[s.services[0]] : Browse.bare(b.label(i))) }; }
   // the best entrance is the one with the shortest walk outside and inside together
   function outdoor(t, from, opt) {
     const b = of(t.to); if (!b) return null; let best = null;
@@ -24,13 +27,13 @@ window.Guide = (() => {
     }
     return best;
   }
-  const where = r => { if (!r) return ''; const f = r.floor && Indoor.floorName(r.floor), b = of(r.p); return r.ids.length ? `${r.title}, ${f}` : f ? `${r.title} should be on ${f}, because the number starts with ${r.no[0]}. ${b ? 'This room is not in the guide yet.' : 'There is no guide to the inside of this building yet.'}` : `${r.title}. There is no guide to it yet.`; };
+  const where = r => { if (!r) return ''; const f = r.floor && Indoor.floorName(r.floor), b = of(r.p); return r.ids.length ? `${r.title}, ${f}` : f ? `${r.title} should be on ${f}, because the number starts with ${r.no[0]}. ${b ? 'This room is not on the inside map yet.' : 'The inside of this building is not mapped yet.'}` : `${r.title}. It is not on the map yet.`; };
 
   // ---- cards
-  function open(p, room, start) {
+  function open(p, room, start, trip) {
     const b = of(p); if (!b) return; closeResults(); App.tapMap = null;
     const to = room?.ids.length ? room.ids : room?.floor ? ['stairs', 'lift'].flatMap(k => b.of(k)).filter(i => b.spots[i].floor === room.floor) : [];
-    G = { p, b, room, to, start, i: 0, steps: null }; App.mode = 'guide'; App.trip = null; App.sel = p; App.tapShape = () => {}; document.body.classList.remove('trip'); if (!to.length) return choose('to'); if (!start) return choose('from'); solve();
+    G = { p, b, room, to, start, trip, i: 0, steps: null }; App.mode = 'guide'; App.trip = null; App.sel = p; App.room = null; App.tapShape = null; if (!to.length) return choose('to'); if (!start) return choose('from'); solve();
   }
   function solve() {
     const opt = { noSteps: !!store.get('uos-nosteps') }, r = G.b.route([].concat(G.start), G.to, opt); G.i = 0;
@@ -39,45 +42,63 @@ window.Guide = (() => {
     card();
   }
   const src = f => local.get(f) || 'data/indoor/' + encodeURIComponent(f);
-  const head = t => `<div class="top">${badge(G.p)}<div><h2>${esc(G.room?.title || (G.to[0] && G.b.spots[G.to[0]].name) || G.p.title)}</h2>${t ? `<span class="small">${t}</span>` : ''}</div><button class="x" data-g="close" aria-label="Close">×</button></div>${G.b.d.example ? '<p class="eg">Example only. These rooms and photos are made up.</p>' : ''}`;
+  const head = t => `<div class="top">${badge(G.p)}<div><h2>${esc(G.room?.title || (G.to[0] && G.b.spots[G.to[0]].name) || G.p.title)}</h2>${t ? `<span class="small">${t}</span>` : ''}</div><button class="x" data-g="done" aria-label="Close">×</button></div>${G.b.d.example ? '<p class="eg">Example only. These rooms and photos are made up.</p>' : ''}`;
   function card() {
     const s = G.steps[G.i], n = G.steps.length;
-    sheet(`${head(`Step ${G.i + 1} of ${n}, ${esc(Indoor.floorName(s.floor))}`)}
+    sheet(`${head(`Inside ${esc(G.p.code)}, ${esc(Indoor.onFloor(s.floor))}`)}
+    <div class="prog" role="img" aria-label="Step ${G.i + 1} of ${n}">${G.steps.map((_, i) => `<i${i <= G.i ? ' class="on"' : ''}></i>`).join('')}</div>
     <div class="step"><i aria-hidden="true">${s.icon}</i><div><b>${esc(s.text)}</b>${s.until || s.m ? `<span>${esc([s.until, s.m ? 'about ' + Core.metres(s.m) : ''].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()))}</span>` : ''}</div></div>
     ${s.note ? `<p>${esc(s.note)}</p>` : ''}${s.photo ? `<figure><img src="${esc(src(s.photo.src))}" alt="${s.photo.way ? 'What you see in front of you' : 'What this place looks like'}">${s.photo.way && !s.vertical ? `<i aria-hidden="true">${s.icon === '●' ? '' : s.icon}</i>` : ''}</figure>` : ''}
     ${s.end && G.room && !G.room.ids.length ? `<p>${esc(where(G.room))} Follow the signs from here.</p>` : ''}
-    <div class="row nav"><button data-g="back"${G.i ? '' : ' disabled'}>Back</button><button class="main" data-g="${s.end ? 'close' : 'next'}">${s.end ? 'Done' : 'Next'}</button></div>
-    <div class="links"><button class="link" data-g="from">I am somewhere else</button><button class="link" data-g="steps">${store.get('uos-nosteps') ? 'Allow stairs' : 'Avoid stairs'}</button></div>`);
+    <div class="row nav"><button data-g="back"${G.i ? '' : ' disabled'}>Back</button><button class="main" data-g="${s.end ? 'done' : 'next'}">${s.end ? 'Done' : 'Next step'}</button></div>
+    <div class="links"><button class="link" data-g="from">I am lost</button><button class="link" data-g="steps">${store.get('uos-nosteps') ? 'Allow stairs' : 'Avoid stairs'}</button></div>`);
     floor(s.floor, s); const im = $('sheet').querySelector('img'); if (im) { im.onload = () => view(s); im.onerror = () => im.parentNode.remove(); }
   }
   const view = s => { const pts = s.ids.map(i => G.b.spots[i].at); fit(pts.length > 1 ? pts : [pts[0], ...G.b.adj[s.ids[0]].map(i => G.b.spots[i]).filter(x => x.floor === s.floor).map(x => x.at)], 20); };
   // one floor of the building, with the way on it
-  function floor(f, s) { redraw(); plan1(G.b, f, { ids: G.steps && G.ids, now: s?.ids }); if (s) view(s); else fit(Object.values(G.b.spots).filter(x => x.floor === f).map(x => x.at), 20); }
-  function plan1(b, f, { ids, now, tap, sel } = {}) {
-    routeLayer.clearLayers(); const o = { interactive: false, lineCap: 'round', lineJoin: 'round' }, on = i => b.spots[i].floor === f, ll = i => inv(b.spots[i].at);
-    for (const [x, y] of b.d.links) if (on(x) && on(y)) L.polyline([ll(x), ll(y)], { ...o, color: css('path'), weight: 13, opacity: 0.75 }).addTo(routeLayer);
-    const legs = (l, st) => l?.forEach((i, k) => { if (k && on(i) && on(l[k - 1])) L.polyline([ll(l[k - 1]), ll(i)], { ...o, ...st }).addTo(routeLayer); });
-    legs(ids, { color: css('route'), weight: 4, opacity: 0.55, dashArray: '2 8' }); legs(now, { color: css('route'), weight: 7 });
-    for (const i in b.spots) if (on(i)) {
-      const x = b.spots[i], full = { entrance: 'In', stairs: 'Stairs', lift: 'Lift' }[x.kind] || (tap && x.name) || (x.kind !== 'turn' || tap ? x.rooms ? x.rooms.split(/[,;]/)[0].trim() + (/[,;]/.test(x.rooms) ? '…' : '') : x.name : '') || '', t = tap || !ids || ids.includes(i) ? full : '', m = L.marker(ll(i), { icon: icon('spot' + (t ? '' : ' bare') + (x.closed ? ' shut' : '') + (i === sel ? ' on' : '') + (now && (now[0] === i || now.at(-1) === i) ? ' high' : ''), `<b>${esc(t)}</b>`), interactive: !!tap, keyboard: false }).addTo(routeLayer); if (tap) m.on('click', () => tap(i));
+  function floor(f, s) { App.tapMap = null; redraw(); plan1(G.b, f, { ids: G.steps && G.ids, now: s?.ids }); if (s) view(s); else fit(Object.values(G.b.spots).filter(x => x.floor === f).map(x => x.at), 20); }
+  // look: people are looking around, so only places show. tap: the editor, where every spot shows and can be tapped.
+  const FIX = ['entrance', 'stairs', 'lift'], spotIcon = x => x.services?.length ? x.services[0].split('-')[0] : FIX.includes(x.kind) ? x.kind : '', goal = x => !x.closed && (x.kind !== 'turn' || x.services?.length || x.short);
+  const spotText = (x, edit) => x.short || (spotIcon(x) ? '' : x.rooms && (x.kind !== 'turn' || edit) ? x.rooms.split(/[,;]/)[0].trim() + (/[,;]/.test(x.rooms) ? '…' : '') : x.kind === 'turn' && !edit ? '' : x.name) || '';
+  let again = null;
+  function plan1(b, f, o = {}) {
+    const { ids, now, tap, sel, many, here } = o; again = [b, f, o]; routeLayer.clearLayers();
+    const st0 = { interactive: false, lineCap: 'round', lineJoin: 'round' }, on = i => b.spots[i]?.floor === f, ll = i => inv(b.spots[i].at), put = (i, cls, z) => L.marker(ll(i), { icon: icon(cls), interactive: false, keyboard: false, zIndexOffset: z }).addTo(routeLayer);
+    for (const w of [18, 14]) for (const [x, y] of b.d.links) if (on(x) && on(y)) L.polyline([ll(x), ll(y)], { ...st0, color: css(w === 18 ? 'bldline' : 'hall'), weight: w }).addTo(routeLayer);
+    const legs = (l, st) => l?.forEach((i, k) => { if (k && on(i) && on(l[k - 1])) L.polyline([ll(l[k - 1]), ll(i)], { ...st0, ...st }).addTo(routeLayer); });
+    legs(ids, { color: css('route'), weight: 4, opacity: 0.6, dashArray: '2 8' }); legs(now, { color: css('route'), weight: 7 });
+    const hot = i => i === sel || many?.includes(i), end = i => now && (now[0] === i || now.at(-1) === i), last = ids?.at(-1), used = [], rank = i => hot(i) || end(i) || i === last ? 0 : spotIcon(b.spots[i]) ? 1 : 2;
+    const dots = tap || ids || map.getZoom() > 18.9;   // far out, only the labels that fit
+    for (const i of Object.keys(b.spots).filter(on).sort((p, q) => rank(p) - rank(q))) {
+      const x = b.spots[i]; if (!tap && !goal(x) && !x.closed && i !== last) continue; let t = spotText(x, tap), k = spotIcon(x); if (ids && !ids.includes(i) && !k) t = '';
+      const pt = map.latLngToContainerPoint(ll(i)), w = (k ? 13 : 0) + (t ? 4 * t.length + 5 : 0), h = k ? 14 : 12;   // a label that would cover another shrinks to a dot
+      if (rank(i) && used.some(u => Math.abs(u.x - pt.x) < u.w + w && Math.abs(u.y - pt.y) < u.h + h)) t = k = ''; if (t || k) used.push({ x: pt.x, y: pt.y, w, h }); else if (!dots) continue;
+      const m = L.marker(ll(i), { icon: icon('spot' + (t || k ? '' : ' bare') + (k ? ' has' : '') + (x.closed ? ' shut' : '') + (hot(i) ? ' on' : '') + (end(i) ? ' high' : ''), `<b>${k ? ic(k) : ''}${esc(t)}</b>`), interactive: !!tap, keyboard: false, zIndexOffset: hot(i) ? 600 : t || k ? 300 : 0 }).addTo(routeLayer); if (tap) m.on('click', () => tap(i));
     }
-    if (now) { L.marker(ll(now[0]), { icon: icon('me'), interactive: false, keyboard: false, zIndexOffset: 800 }).addTo(routeLayer); if (now.length > 1) L.marker(ll(now.at(-1)), { icon: icon('end'), interactive: false, keyboard: false, zIndexOffset: 700 }).addTo(routeLayer); }
+    if (here && on(here)) put(here, 'me', 800); if (now) { put(now[0], 'me', 800); if (now.length > 1) put(now.at(-1), 'end', 700); }
   }
+  map.on('zoomend', () => { if ((App.mode === 'guide' || App.mode === 'inside') && again) plan1(...again); });
+  // the place closest to a tap, within a finger's width
+  function nearest(b, f, ll, any) { const p = map.latLngToContainerPoint(ll); let best = null, d = 34; for (const i in b.spots) { const x = b.spots[i]; if (x.floor !== f || !(goal(x) || any)) continue; const k = p.distanceTo(map.latLngToContainerPoint(inv(x.at))); if (k < d) { d = k; best = i; } } return best; }
   // ---- where are you, where to
   function choose(what) {
-    G.what = what; const b = G.b, to = what === 'to', l = Object.keys(b.spots).filter(i => { const s = b.spots[i]; return !s.closed && (s.name || s.rooms || ['entrance', 'stairs', 'lift'].includes(s.kind)) && !(to && s.kind === 'entrance' && !s.name); });
-    const nm = i => b.label(i).replace(/^(the )?./, m => m.replace('the ', '').toUpperCase()); G.steps = null; floor('G');
-    sheet(`${head(to ? 'Where do you want to go?' : 'Where are you now?')}
-    <form id="gf"><label>${to ? 'Room number' : 'A room number you can see'}<input type="text" name="no" inputmode="text" autocomplete="off" placeholder="Such as 105"></label></form>
-    ${b.floors.map(f => [f, l.filter(i => b.spots[i].floor === f)]).filter(x => x[1].length).map(([f, x]) => `<h3>${esc(Indoor.floorName(f).replace(/^(the )?./, m => m.replace('the ', '').toUpperCase()))}</h3><div class="pick">${x.sort((p, q) => (b.spots[q].kind === 'entrance') - (b.spots[p].kind === 'entrance')).map(i => `<button data-g="spot" data-id="${esc(i)}">${esc(nm(i))}</button>`).join('')}</div>`).join('')}`);
-    $('gf').onsubmit = e => { e.preventDefault(); const no = e.target.no.value.replace(new RegExp('^' + G.p.code + '[\\s-]+', 'i'), ''), ids = b.find(no); if (!ids.length) return note(`Room ${Indoor.clean(no)} is not in the guide yet. Pick something near it from the list.`); chosen(ids, Indoor.clean(no)); };
+    G.what = what; G.steps = null; const b = G.b, to = what === 'to', start = b.floors.includes('G') ? 'G' : b.floors[0], kind = i => b.spots[i].kind, l = Object.keys(b.spots).filter(i => goal(b.spots[i]) || (!to && !b.spots[i].closed && b.spots[i].name));
+    const btn = i => `<button data-g="spot" data-id="${esc(i)}">${esc(Browse.bare(b.label(i)))}${b.floors.length > 1 ? `, ${esc(Indoor.floorName(b.spots[i].floor))}` : ''}</button>`, ins = l.filter(i => kind(i) === 'entrance'), rest = l.filter(i => kind(i) !== 'entrance' && !(b.spots[i].rooms && !b.spots[i].name));
+    sheet(`${head('Inside ' + esc(G.p.code))}<p>${to ? '<b>Where do you want to go?</b> Tap the plan, or type a room number.' : '<b>Where are you now?</b> Tap the plan, or type a room number you can see.'}</p>
+    <form id="gf" class="inl"><input type="text" name="no" autocomplete="off" placeholder="Room, such as 084" aria-label="Room number"><button class="main" type="submit">OK</button></form>
+    ${!to && ins.length ? `<h3>Or pick an entrance</h3><div class="pick">${ins.map(btn).join('')}</div>` : ''}<details><summary>Other places</summary><div class="pick">${rest.map(btn).join('')}</div></details>`);
+    redraw(); plan1(b, start, { look: true, many: to ? null : G.to }); fit(Object.values(b.spots).filter(x => x.floor === start).map(x => x.at), 20);
+    App.tapMap = ll => { const i = nearest(b, start, ll, !to); if (i) chosen([i], ''); else note('Tap closer to a corridor or a room.'); };
+    $('gf').onsubmit = e => { e.preventDefault(); const no = e.target.no.value.replace(new RegExp('^' + G.p.code + '[\\s-]+', 'i'), ''), ids = b.find(no); if (!ids.length) return note(`Room ${Indoor.clean(no)} is not on the inside map yet. Pick something near it.`); chosen(ids, Indoor.clean(no)); };
   }
-  function chosen(ids, no) { if (G.what === 'to') { G.to = ids; G.room = no ? { p: G.p, no, ids, floor: G.b.spots[ids[0]].floor, title: 'Room ' + no } : { p: G.p, no: '', ids, floor: G.b.spots[ids[0]].floor, title: G.b.label(ids[0]).replace(/^(the )?./, m => m.replace('the ', '').toUpperCase()) }; if (!G.start) return choose('from'); } else G.start = ids; solve(); }
+  function chosen(ids, no) { App.tapMap = null; if (G.what === 'to') { G.to = ids; G.room = no ? { p: G.p, no, ids, floor: G.b.spots[ids[0]].floor, title: 'Room ' + no } : room(G.p, ids[0]); if (!G.start) return choose('from'); } else G.start = ids; solve(); }
+  // back outside: to the walk that led here, or to the building
+  function leave() { const { p, room: r, trip } = G; G = null; App.tapMap = null; if (trip) { App.mode = 'trip'; App.trip = trip; App.sel = p; tripSheet(); redraw(); if (trip.route) fit(trip.route.line); } else openPlace(p, true, r); }
   const act = {
     next() { G.i = Math.min(G.i + 1, G.steps.length - 1); card(); }, back() { G.i = Math.max(0, G.i - 1); card(); },
     from: () => choose('from'), spot: b => chosen([b.dataset.id], ''), steps() { store.set('uos-nosteps', store.get('uos-nosteps') ? null : true); solve(); },
-    close() { const p = G.p, r = G.room; G = null; App.tapShape = null; openPlace(p, true, r); },
+    done() { const p = G.p, at = G.steps?.[G.i].end ? G.ids.at(-1) : null; G = null; Browse.explore(p, at ? { here: at } : {}); },
   };
   $('sheet').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b && !b.disabled) act[b.dataset.g](b); });
-  return { load, all, local, put, of, rooms, outdoor, where, open, plan1, src };
+  return { load, all, local, put, of, room, rooms, outdoor, where, open, leave, plan1, nearest, src };
 })();

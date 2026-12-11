@@ -36,6 +36,7 @@ window.Inside = (() => {
     <label>Rooms here<input type="text" name="rooms" value="${esc(s.rooms)}" autocomplete="off" placeholder="Such as 101-110, 115"></label>
     <label>Tip for people walking past<input type="text" name="note" value="${esc(s.note)}" autocomplete="off" placeholder="Such as: go through the glass doors"></label>
     ${(lift || s.kind === 'entrance') && Object.keys(same).length ? `<label>${s.kind === 'entrance' ? 'When you come in' : 'When you come out'}, you face<select name="face">${opt({ '': 'Not set', ...same }, s.face || '')}</select></label>` : ''}
+    <details${s.services?.length ? ' open' : ''}><summary>Useful things here</summary><div class="ticks">${Object.entries(Core.SERVICE).map(([k, t]) => `<label class="tick"><input type="checkbox" name="svc" value="${k}"${s.services?.includes(k) ? ' checked' : ''}> ${t}</label>`).join('')}</div></details>
     <label class="tick"><input type="checkbox" name="closed"${s.closed ? ' checked' : ''}> Closed for now, so do not send people this way</label>
     ${(s.photos || []).map((f, k) => `<div class="pic"><img src="${esc(Guide.src(f.src))}" alt="Photo ${k + 1}"><div><label>Looking<select data-k="${k}">${opt({ '': 'At this place', ...near }, f.to || '')}</select></label><button type="button" class="link" data-i="nopic" data-k="${k}">Remove photo</button></div></div>`).join('')}
     <div class="row"><button class="main" type="submit">Save</button><label class="btn">Add photo<input type="file" accept="image/*" id="ipic" hidden></label></div></form>
@@ -43,7 +44,7 @@ window.Inside = (() => {
     $('if').onsubmit = e => { e.preventDefault(); grab(); menu('Saved on this phone.'); }; $('ipic').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) addPic(f); }; draw(id); fit([s.at], 19.5);
   }
   function grab() {
-    const f = $('if'), s = E.d.spots[E.cur]; if (!f || !s) return; const v = Object.fromEntries(new FormData(f));
+    const f = $('if'), s = E.d.spots[E.cur]; if (!f || !s) return; const d = new FormData(f), v = Object.fromEntries(d), sv = d.getAll('svc'); if (sv.length) s.services = sv; else delete s.services;
     for (const k of ['kind', 'name', 'rooms', 'note', 'face']) { const x = (v[k] || '').trim(); if (x) s[k] = x; else if (k !== 'face' || f.face) delete s[k]; } if (v.closed) s.closed = true; else delete s.closed;
     f.querySelectorAll('select[data-k]').forEach(x => { const p = s.photos[x.dataset.k]; if (x.value) p.to = x.value; else delete p.to; }); save();
   }

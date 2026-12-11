@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <div id="map" aria-label="Campus map"></div>
 <header id="bar">
-  <div class="find"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Building or room, such as C9-105" aria-label="Search by building code, name or room number"><button id="clear" aria-label="Clear search" hidden>×</button></div>
-  <nav id="go" aria-label="Jump to a campus"></nav>
+  <div class="find"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Building, room or place" aria-label="Search for a building, a room number, or something like toilets"><button id="clear" aria-label="Clear search" hidden>×</button></div>
+  <div id="io" role="group" aria-label="Map view"><button data-v="out" aria-pressed="true">Outside</button><button data-v="in" aria-pressed="false">Inside</button></div>
 </header>
 <ul id="results" hidden></ul>
 <div id="note" role="status" hidden></div>
@@ -22,6 +22,7 @@
 <script src="core.js"></script>
 <script src="indoor.js"></script>
 <script src="app.js"></script>
+<script src="browse.js"></script>
 <script src="guide.js"></script>
 <script src="edit.js"></script>
 <script src="record.js"></script>

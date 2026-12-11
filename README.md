@@ -7,7 +7,9 @@ A phone web page that finds buildings on the University of Sharjah's Main, Fine 
 - `#record` records a walk (voice, position, compass, steps, markers, photos) on the phone and saves it all as one zip, with the video inside if it was switched on. Never commit those files here, this repository is public.
 - `#A3-108` opens a room. The first digit of a room number is its floor.
 - `#demo` shows the indoor guide with made-up rooms.
-- GitHub Pages serves this branch as it is. There is no build step.
+- `#A3:wc` opens a place inside a building by its spot id.
+- The `services` column in `data/places.csv`, and `services` on a spot, hold useful things such as `toilet-m`, `toilet-f`, `toilet-a`, `prayer-m`, `prayer-f`, `punch`, `food`, `water`, `atm`, `print`, `info` and `firstaid`. Separate them with `;` in the CSV. Use the column when only the building is known, and the spot when the exact place is known. `SERVICE` in `core.js` is the full list.
+- Vercel and GitHub Pages both serve this branch as it is. There is no build step.
 
 ## Inside a building
 
@@ -25,6 +27,7 @@ Each building with an indoor guide has `data/indoor/<code>.json`, and its name i
 
 - `kind` is entrance, stairs, lift, room, turn or other. A link between two floors is a staircase or a lift.
 - `rooms` takes single rooms and ranges. `note` is a tip shown to people at that spot. `closed: true` sends people another way.
+- `short` is a shorter label for the plan. `about`, next to `building`, says what part of the building is mapped.
 - `face` is the spot you look towards when you step out, so the first turn can say left or right.
 - A photo with `to` is the view towards that spot and gets an arrow. A photo without it shows the place itself.
 

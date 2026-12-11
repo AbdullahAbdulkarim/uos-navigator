@@ -11,7 +11,7 @@ const Indoor = (() => {
   const pretty = s => { const l = parts(s).map(p => p.one || `${p.pre}${String(p.a).padStart(p.w, '0')} to ${p.pre}${String(p.b).padStart(p.w, '0')}`); return (l.length > 1 || / to /.test(l[0]) ? 'rooms ' : 'room ') + l.join(', '); };
   // The first digit of a room number is its floor. 0 or G is the ground floor, B is a basement.
   const floorOf = no => { const m = clean(no).match(/^(?:([GB])\d+|(\d)\d{2,3}[A-Z]?)$/); return !m ? null : m[1] || (m[2] === '0' ? 'G' : m[2]); };
-  const level = f => f === 'G' ? 0 : f === 'B' ? -1 : /^B\d/.test(f) ? -f.slice(1) : +f || 0, floorName = f => f === 'G' ? 'the ground floor' : f === 'B' ? 'the basement' : 'floor ' + f;
+  const level = f => f === 'G' ? 0 : f === 'B' ? -1 : /^B\d/.test(f) ? -f.slice(1) : +f || 0, floorName = f => f === 'G' ? 'the ground floor' : f === 'B' ? 'the basement' : 'floor ' + f, onFloor = f => floorName(f).replace(/^the /, '');
 
   class Building {
     constructor(d) {
@@ -81,6 +81,6 @@ const Indoor = (() => {
     const t = C.tight(s); if (!m) for (let i = t.length - 3; i > 0; i--) if (/^\d{3,4}[a-z]?$/.test(t.slice(i))) put(t.slice(0, i), t.slice(i));
     return out;
   }
-  return { KINDS, Building, ask, floorOf, floorName, level, holds, pretty, clean };
+  return { KINDS, Building, ask, floorOf, floorName, onFloor, level, holds, pretty, clean };
 })();
 if (typeof module !== 'undefined') module.exports = Indoor;

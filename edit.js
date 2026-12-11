@@ -8,7 +8,7 @@ window.Edit = (() => {
   const merge = rows => { const left = { ...drafts }, out = rows.map(r => { const d = left[r.id]; delete left[r.id]; return d ? { ...r, ...d } : r; }); return [...out, ...Object.values(left)].sort((a, b) => order(a) < order(b) ? -1 : 1); };
   App.drafts = rows => n() ? merge(rows) : rows;
   // the repository: from the github.io address, or set once by hand
-  const repo = () => { const m = location.hostname.match(/^([^.]+)\.github\.io$/), s = location.pathname.split('/')[1]; return store.get('uos-repo') || (m ? `${m[1]}/${s && !s.includes('.') ? s : m[1] + '.github.io'}` : ''); };
+  const repo = () => { const m = location.hostname.match(/^([^.]+)\.github\.io$/), s = location.pathname.split('/')[1]; return store.get('uos-repo') || (m ? `${m[1]}/${s && !s.includes('.') ? s : m[1] + '.github.io'}` : 'AbdullahAbdulkarim/uos-navigator'); };
   const all = () => App.drafts(App.list.rows);
   const keep = () => { store.set(DK, n() ? drafts : null); rebuild(); };
 
@@ -32,12 +32,13 @@ window.Edit = (() => {
     <label>How sure are you?<select name="status">${opt(STATUS, cur.status || 'ok')}</select></label>
     <label>Type<select name="kind">${opt(Core.KINDS, cur.kind || 'other')}</select></label>
     <div class="links"><button type="button" class="link" data-e="door">${cur.door_lat ? 'Move the door' : 'Mark the door'}</button>${cur.door_lat ? '<button type="button" class="link" data-e="nodoor">Remove the door</button>' : ''}${!s?.rings ? '<button type="button" class="link" data-e="pin">Move the pin</button>' : ''}</div>
+    <details><summary>Useful things inside</summary><p class="small">Tick what you know is in this building. The exact spot can be added later, in Edit the inside.</p><div class="ticks">${Object.entries(Core.SERVICE).map(([k, t]) => `<label class="tick"><input type="checkbox" name="svc" value="${k}"${(cur.services || '').split(';').includes(k) ? ' checked' : ''}> ${t}</label>`).join('')}</div></details>
     <details><summary>More details</summary><div style="display:grid;gap:12px">${f('name_ar', 'Arabic name', cur.name_ar, 'dir="rtl" lang="ar"')}<div class="two">${f('old_code', 'Old code', cur.old_code, 'placeholder="Such as W5"')}${f('floors', 'Floors', cur.floors, 'inputmode="numeric"')}</div>${f('wings', 'Other codes that mean this building, with ; between them', cur.wings, 'placeholder="Such as A3A"')}${f('departments', 'Departments, with ; between them', cur.departments)}${f('inside_link', 'View inside link', cur.inside_link, 'inputmode="url" placeholder="https://"')}${f('note', 'Note, shown only here', cur.note)}</div></details>
     <div class="row"><button class="main" type="submit">Save</button><button type="button" data-e="menu">Cancel</button></div></form>`);
     $('ef').onsubmit = e => { e.preventDefault(); save(); };
     if (move && at) fit([at]); redraw(); showDoor();
   }
-  const grab = () => { for (const [k, v] of new FormData($('ef'))) cur[k] = v.trim(); cur.code = cur.code.replace(/\s+/g, ' '); };
+  const grab = () => { const d = new FormData($('ef')); cur.services = d.getAll('svc').join(';'); d.delete('svc'); for (const [k, v] of d) cur[k] = v.trim(); cur.code = cur.code.replace(/\s+/g, ' '); };
   function showDoor() { routeLayer.clearLayers(); if (cur?.door_lat) L.marker([+cur.door_lat, +cur.door_lon], { icon: icon('door'), interactive: false, keyboard: false }).addTo(routeLayer); }
   function save() {
     grab(); const id = cur.id;

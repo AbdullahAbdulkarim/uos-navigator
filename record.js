@@ -2,7 +2,7 @@
 // Walk recorder (#record): voice, position, compass, steps, markers, photos and optional video, all on one clock.
 // Everything is written to this phone's storage every few seconds and leaves it only when the owner shares the file.
 window.Rec = (() => {
-  const MARKS = { entrance: 'Entrance', stairs: 'Stairs', lift: 'Lift', room: 'Room', turn: 'Corridor or turn', other: 'Other' }, FLOORS = ['B', 'G', '1', '2', '3', '4', '5', '6'];
+  const MARKS = { entrance: 'Entrance', stairs: 'Stairs', lift: 'Lift', room: 'Room', turn: 'Corridor or turn', toilet: 'Toilet', prayer: 'Prayer room', punch: 'Punch machine', other: 'Something else' }, FLOORS = ['B', 'G', '1', '2', '3', '4', '5', '6'];
   let S = null, lock = null, buf = [], tick = null, shared = null;
   // ---- storage: walks {id, ...}, bits {sid, type: log|audio|video|photo, ...} in the order they were written
   const db = new Promise((ok, no) => { try { const r = indexedDB.open('uos-walks', 1); r.onupgradeneeded = () => { r.result.createObjectStore('walks', { keyPath: 'id' }); r.result.createObjectStore('bits', { autoIncrement: true }).createIndex('sid', 'sid'); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } });

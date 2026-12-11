@@ -6,6 +6,17 @@ const Core = (() => {
   const KINDS = { college: 'College', classrooms: 'Classrooms', admin: 'Administration', library: 'Library', labs: 'Labs or research', student: 'Student centre', food: 'Food', dorm: 'Student housing', housing: 'Staff housing', sports: 'Sports', mosque: 'Mosque', health: 'Hospital or clinic', parking: 'Parking', gate: 'Gate', shop: 'Shop or bank', corridor: 'Covered corridor', service: 'Utility or storage', other: 'Other' };
   const CAMPUS = { main: 'Main campus', arts: 'Fine Arts campus', medical: 'Medical campus' };
 
+  // Useful things people look for. `kinds` are building types that count on their own; in SERVICE the part after - is the exact sort.
+  const SERVICES = {
+    toilet: { name: 'Toilets', words: 'toilet toilets bathroom bathrooms restroom restrooms washroom washrooms wc دورة المياه حمام حمامات' }, prayer: { name: 'Prayer', kinds: ['mosque'], words: 'prayer pray prayer room mosque masjid musalla مصلى مسجد صلاة' },
+    punch: { name: 'Punch in / out', words: 'punch biometric fingerprint attendance sign in sign out clock in بصمة' }, food: { name: 'Food', kinds: ['food'], words: 'food eat restaurant cafeteria canteen cafe coffee lunch مطعم كافتيريا مقهى' },
+    parking: { name: 'Parking', kinds: ['parking'], words: 'parking car park مواقف' }, library: { name: 'Libraries', kinds: ['library'], words: 'library libraries books مكتبة' }, health: { name: 'Clinics', kinds: ['health'], words: 'clinic clinics hospital doctor عيادة مستشفى' },
+    water: { name: 'Drinking water', words: 'drinking water fountain ماء' }, atm: { name: 'Cash machines', words: 'atm cash machine صراف' }, print: { name: 'Printing', words: 'print printer printing copy طباعة' }, info: { name: 'Help desks', words: 'help desk reception information استعلامات' }, firstaid: { name: 'First aid', words: 'first aid defibrillator aed إسعاف' },
+  };
+  const SERVICE = { 'toilet-m': 'Men’s toilet', 'toilet-f': 'Women’s toilet', 'toilet-a': 'Accessible toilet', prayer: 'Prayer room', 'prayer-m': 'Men’s prayer room', 'prayer-f': 'Women’s prayer room', punch: 'Punch in / out machine', food: 'Food or coffee', water: 'Drinking water', atm: 'Cash machine', print: 'Printer', info: 'Help desk', firstaid: 'First aid' };
+  // the useful thing a search is about, if it is about one
+  const service = q => { const n = norm(q).replace(/^(nearest|closest|the) /, ''); if (n.length < 2) return null; const w = k => ' ' + norm(SERVICES[k].name + ' ' + SERVICES[k].words) + ' '; return Object.keys(SERVICES).find(k => w(k).includes(' ' + n + ' ')) || (n.length > 3 && Object.keys(SERVICES).find(k => w(k).includes(' ' + n))) || null; };
+
   function parseCSV(t) {
     const rows = []; let r = [], c = '', q = false; t = t.replace(/^﻿/, '');
     for (let i = 0; i < t.length; i++) {
@@ -34,11 +45,12 @@ const Core = (() => {
       if (!at || !at.every(isFinite)) continue;
       const key = r.code ? tight(r.code) : r.id;
       let p = by.get(key);
-      if (!p) by.set(key, p = { key, ids: [], code: r.code, name: r.name, ar: r.name_ar, old: r.old_code, kind: KINDS[r.kind] ? r.kind : 'other', units: [], check: false, inside: '', wings: [], doors: [], sides: [], ats: [], campus: s?.campus || (at[1] > 25.297 ? 'medical' : at[0] > 55.4822 && at[1] > 25.2947 ? 'arts' : 'main') });
+      if (!p) by.set(key, p = { key, ids: [], code: r.code, name: r.name, ar: r.name_ar, old: r.old_code, kind: KINDS[r.kind] ? r.kind : 'other', units: [], check: false, inside: '', wings: [], services: [], doors: [], sides: [], ats: [], campus: s?.campus || (at[1] > 25.297 ? 'medical' : at[0] > 55.4822 && at[1] > 25.2947 ? 'arts' : 'main') });
       p.ids.push(r.id); p.ats.push(at);
       p.name ||= r.name; p.ar ||= r.name_ar; p.old ||= r.old_code;
       if (/^https:\/\//.test(r.inside_link)) p.inside ||= r.inside_link;
       p.check ||= r.status === 'check';
+      for (const v of (r.services || '').split(';').map(x => x.trim())) if (SERVICE[v] && !p.services.includes(v)) p.services.push(v);
       for (const w of (r.wings || '').split(';').map(x => x.trim())) if (w && !p.wings.includes(w)) p.wings.push(w);   // other codes that mean this place: A3A is just A3
       for (const u of (r.departments || '').split(';').map(x => x.trim())) if (u && !p.units.includes(u)) p.units.push(u);
       if (r.door_lat && r.door_lon) p.doors.push([+r.door_lon, +r.door_lat]);
@@ -150,6 +162,6 @@ const Core = (() => {
     }
     return best;
   }
-  return { xy, KINDS, CAMPUS, parseCSV, toCSV, norm, tight, places, search, Walk, turns, along, minutes, metres, dist: (a, b) => dist(xy(a), xy(b)) };
+  return { xy, SERVICES, SERVICE, service, KINDS, CAMPUS, parseCSV, toCSV, norm, tight, places, search, Walk, turns, along, minutes, metres, dist: (a, b) => dist(xy(a), xy(b)) };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
